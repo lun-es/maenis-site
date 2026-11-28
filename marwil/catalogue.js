@@ -11,7 +11,7 @@ window.MARWIL = {
   // Réseaux sociaux de Maison Marwil (adresse complète, ex. "https://www.instagram.com/maisonmarwil"). Vide = non affiché.
   reseaux: { instagram: "", tiktok: "", facebook: "" },
   // Offre du moment : une phrase courte, affichée en bandeau en haut de chaque page. Vide = pas de bandeau.
-  offre: "",
+  offre: "Offre de lancement : coque et verre trempé offerts avec votre téléphone, pour les 20 premiers clients.",
   // Appareils déjà sur place, livrables tout de suite : identifiants de modèles (ex. ["iphone-13", "airpods-4"]).
   vedettes: ["iphone-17-pro-max", "iphone-16", "galaxy-s25-ultra", "iphone-13"],   // « Les plus demandés » de l’accueil (4 modèles)
   disponibles: [],
