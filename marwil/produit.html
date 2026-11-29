@@ -44,6 +44,7 @@
 .recap { border: 1px solid var(--filet); background: color-mix(in srgb, var(--papier) 70%, transparent); padding: 26px 22px; display: flex; flex-direction: column; gap: 16px; }
 .recap .total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .recap .estime { font-size: 14px; color: var(--gris-fonce); margin-top: -6px; }
+.recap .total b.fourchette { font-size: 26px; }
 .recap .total b { font-family: var(--f-display); font-size: 34px; font-weight: 400; line-height: 1; }
 .lignes { display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--gris); border-top: 1px solid var(--filet); padding-top: 14px; }
 .lignes p { display: flex; justify-content: space-between; gap: 12px; }
@@ -169,17 +170,19 @@ function peindre() {
   const estime = p != null && (etat !== "neuf" || (M.neufEstime || []).includes(`${mod.id}|${sto}`));
   $("lTotal").textContent = estime ? "Prix estimé" : "Prix total";
   $("estime").hidden = !estime;
-  if (estime) $("estime").textContent = `Estimé le ${M.releve} pour cet état, selon les offres du moment. Le prix exact vous est confirmé sur WhatsApp avant l’acompte.`;
-  $("total").textContent = p == null ? "Sur demande" : M.fcfa(p);
+  if (estime) $("estime").textContent = `Selon les offres du moment pour cet état (relevé du ${M.releve}). Le prix exact vous est confirmé sur WhatsApp avant l’acompte.`;
+  $("total").textContent = p == null ? "Sur demande" : estime ? M.fcfaFourchette(p) : M.fcfa(p);
+  $("total").classList.toggle("fourchette", !!estime);
   $("lignes").innerHTML = p == null
     ? `<p><span>Prix de cette version</span><b>donné sous une heure sur WhatsApp</b></p>`
+    : estime ? `<p><span>Acompte à la commande</span><b>la moitié du prix exact</b></p><p><span>Reste à payer à la livraison</span><b>l’autre moitié</b></p><p><span>Livraison à ${M.villes}</span><b>${express ? `express, ${M.express.delai}` : `incluse, ${M.delai}`}</b></p>`
     : `<p><span>Acompte à la commande</span><b>${M.fcfa(ac)}</b></p><p><span>Reste à payer à la livraison</span><b>${M.fcfa(p - ac)}</b></p><p><span>Livraison à ${M.villes}</span><b>${express ? `express, ${M.express.delai}` : `incluse, ${M.delai}`}</b></p>`;
-  $("commander").href = $("bGo").href = M.wa(`Bonjour Maison Marwil, je souhaite commander : ${resume}` + (p == null ? "." : ` (${estime ? "prix estimé " : ""}${M.fcfa(p)}).`));
+  $("commander").href = $("bGo").href = M.wa(`Bonjour Maison Marwil, je souhaite commander : ${resume}` + (p == null ? "." : ` (${estime ? "prix estimé " + M.fcfaFourchette(p) : M.fcfa(p)}).`));
   $("cTxt").textContent = p == null ? "Demander le prix" : "Commander";
   $("inclus").innerHTML = `<b>Inclus :</b> facture d’achat, vidéo de l’achat, garantie ${e.garantie}, coffret Maison Marwil.`;
   window.__cmd = { express, estime, modeleId: mod.id, etatCle: etat, sto, modele: mod.nom, teinte: couleurs || c.nom, etat: e.nom, stockage: sto ? M.go(sto).replace(" ", " ") : "", prix: p };
   $("bConf").textContent = [couleurs.split(", sinon ")[0], sto ? M.go(sto) : ""].filter(Boolean).join(", ") || mod.nom;
-  $("bPrix").textContent = p == null ? "Sur demande" : M.fcfa(p);
+  $("bPrix").textContent = p == null ? "Sur demande" : estime ? M.fcfaFourchette(p) : M.fcfa(p);
   history.replaceState(null, "", `?m=${mod.id}&c=${prefs[0]}&e=${etat}`);
 }
 

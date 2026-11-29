@@ -529,6 +529,9 @@ window.MARWIL = {
 // cartes SIM : nos iPhone sont des modèles français (avec emplacement pour carte SIM), nos Galaxy des modèles européens double SIM
 MARWIL.sim = m => m.categorie === "iphone" ? "1 carte SIM et 1 eSIM (modèle français, avec emplacement pour carte SIM)"
   : m.categorie === "samsung" ? "2 cartes SIM, plus l’eSIM (modèle européen double SIM)" : "";
+// fourchette d'un prix estimé : de 4 % en dessous à 6 % au-dessus, arrondie à 5 000 FCFA
+MARWIL.fourchette = p => [Math.floor(p * 0.96 / 5000) * 5000, Math.ceil(p * 1.06 / 5000) * 5000];
+MARWIL.fcfaFourchette = p => { const [a, b] = MARWIL.fourchette(p); return `${MARWIL.fcfa(a).replace(/\s*FCFA$/, "")} à ${MARWIL.fcfa(b)}`; };
 MARWIL.modele = id => MARWIL.modeles.find(m => m.id === id);
 MARWIL.fcfa = n => n == null ? "Sur demande" : n.toLocaleString("fr-FR").replace(/[   ]/g, " ") + " FCFA";
 MARWIL.go = n => n >= 1024 ? (n / 1024) + " To" : n + " Go";

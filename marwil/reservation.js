@@ -41,7 +41,7 @@
     const memo = (() => { try { return JSON.parse(localStorage.getItem("mm-client") || "{}"); } catch (e) { return {}; } })();
     dlg.innerHTML = `<div class="in">
       <div class="haut"><div><p class="eyebrow">Commande</p><h2 id="resaT">Vos coordonnées</h2></div>${fermer}</div>
-      <p class="choix"><span>${[c.modele, c.stockage, c.teinte, c.etat, c.express ? "livraison express" : ""].filter(Boolean).join(", ")}</span><span>${c.prix ? (c.estime ? "environ " : "") + M.fcfa(c.prix) : "prix sur demande"}</span></p>
+      <p class="choix"><span>${[c.modele, c.stockage, c.teinte, c.etat, c.express ? "livraison express" : ""].filter(Boolean).join(", ")}</span><span>${c.prix ? (c.estime ? M.fcfaFourchette(c.prix) : M.fcfa(c.prix)) : "prix sur demande"}</span></p>
       <form id="resaF" novalidate>
         <label>Nom et prénom<input name="nom" autocomplete="name" required value="${(memo.nom || "").replace(/"/g, "")}"></label>
         <label>Numéro WhatsApp<span class="tel"><input name="ind" value="${(memo.ind || "+237").replace(/"/g, "")}" inputmode="tel" aria-label="Indicatif"><input name="tel" inputmode="tel" aria-label="Numéro WhatsApp, sans l’indicatif" autocomplete="tel-national" placeholder="6 90 00 00 00" required value="${(memo.tel || "").replace(/"/g, "")}"></span></label>
@@ -68,7 +68,7 @@
     if (v.tel.replace(/\D/g, "").length < 8) { err.textContent = "Indiquez votre numéro WhatsApp, sans l’indicatif (par exemple 6 90 00 00 00)."; f.tel.focus(); return; }
     err.textContent = "";
     try { localStorage.setItem("mm-client", JSON.stringify({ nom: v.nom.trim(), ind: v.ind, tel: v.tel, ville: v.ville, quartier: v.quartier })); } catch (x) {}
-    const demande = [cmd.modele, cmd.stockage, cmd.teinte, cmd.etat, cmd.express ? "livraison express" : ""].filter(Boolean).join(", ") + (cmd.prix ? ` (${cmd.estime ? "prix estimé " : ""}${M.fcfa(cmd.prix)})` : "");
+    const demande = [cmd.modele, cmd.stockage, cmd.teinte, cmd.etat, cmd.express ? "livraison express" : ""].filter(Boolean).join(", ") + (cmd.prix ? ` (${cmd.estime ? "prix estimé " + M.fcfaFourchette(cmd.prix) : M.fcfa(cmd.prix)})` : "");
     if (!M.api) {   // pas encore de carnet : tout part sur WhatsApp
       open(M.wa(`Bonjour Maison Marwil, je souhaite commander : ${demande}. Je suis ${v.nom.trim()}, à ${v.ville}${v.quartier ? ", " + v.quartier : ""}.`), "_blank", "noopener");
       dlg.close(); return;
