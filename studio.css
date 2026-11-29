@@ -626,3 +626,34 @@ body.menu-ouvert { overflow: hidden; }
   .kits-appel { padding: 22px 20px; }
 }
 @media (prefers-reduced-motion: reduce) { .bienvenue { transition: none; } }
+
+/* 29/11 (Marie : « rien qui fait IA ») : plus d'étiquettes en capitales espacées ni de lettres contourées.
+   Les petits titres passent en Instrument Serif italique, en casse normale, comme les mots en italique des grands titres. */
+.sur-titre, .etiquette, .monde__num, .carte__tag, .video-carte__type, .ticket__haut, .article__sous,
+.fiche__derniere, .merci__label, .fait-main__valeurs, .studio__valeurs {
+  text-transform: none !important; letter-spacing: .01em !important;
+  font-family: "Instrument Serif", Georgia, serif !important; font-style: italic; font-weight: 400 !important;
+}
+.sur-titre, .etiquette { font-size: 1.35rem !important; }
+.monde__num { font-size: 1.2rem !important; }
+.carte__tag, .video-carte__type, .ticket__haut, .article__sous { font-size: 1.05rem !important; }
+.fiche__derniere, .merci__label { font-size: 1.1rem !important; }
+.noms__piste span:nth-child(3n+1) { -webkit-text-stroke: 0 !important; color: var(--encre) !important; }
+.carte-heros__face figcaption span, .carte-heros__face > span, figcaption span, .carte__bas small, .tech-carte small, .coffret small, .fiche legend, .merci__carte span {
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+.carte__bas small, .tech-carte small, .coffret small { font-family: "Instrument Serif", Georgia, serif !important; font-style: italic; font-size: 1em !important; font-weight: 400 !important; }
+
+/* 29/11 (choix de Marie) : éléments flottants allégés sur téléphone, bouton « Voir les prix » toujours à portée */
+.mode-tel .guide-marie { transform: scale(.8); transform-origin: bottom left; }
+.mode-tel .guette-cote { height: 170px; }
+.mode-tel .guette-cote.gauche.visible { transform: translateX(-58%) rotate(14deg); }
+.mode-tel .guette-cote.droite.visible { transform: translateX(58%) rotate(-14deg); }
+.bouton-prix {
+  position: fixed; z-index: 60; right: 18px; bottom: 22px; padding: 12px 22px; border-radius: 999px;
+  background: var(--or, #F5B82E); color: var(--encre, #14040A); font-family: "DM Sans", system-ui, sans-serif; font-weight: 700;
+  font-size: 1rem; text-decoration: none; box-shadow: 0 10px 24px rgba(0,0,0,.45);
+  opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity .35s, transform .35s;
+}
+.bouton-prix.visible { opacity: 1; transform: none; pointer-events: auto; }
+.mode-tel .bouton-prix { font-size: 1.25rem; padding: 14px 26px; right: 24px; bottom: 30px; }

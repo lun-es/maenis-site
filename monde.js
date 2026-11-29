@@ -440,6 +440,17 @@
     bulleG.textContent = texte; guide.classList.add("parle");
     clearTimeout(tGuide); tGuide = setTimeout(() => guide.classList.remove("parle"), ms);
   };
+  // bouton « Voir les prix » toujours à portée (29/11, choix de Marie) : apparaît après l'accueil,
+  // se cache quand le catalogue ou la fiche de contact sont déjà à l'écran
+  const boutonPrix = document.createElement("a");
+  boutonPrix.className = "bouton-prix"; boutonPrix.href = "#catalogue"; boutonPrix.textContent = "Voir les prix";
+  document.body.appendChild(boutonPrix);
+  const zonesPrix = new Set();
+  let apresAccueil = false;
+  const majPrix = () => boutonPrix.classList.toggle("visible", apresAccueil && !zonesPrix.size);
+  if (introEl) new IntersectionObserver(([en]) => { apresAccueil = !en.isIntersecting; majPrix(); }, { threshold: .15 }).observe(introEl);
+  const obsPrix = new IntersectionObserver((es) => { es.forEach((en) => (en.isIntersecting ? zonesPrix.add(en.target.id) : zonesPrix.delete(en.target.id))); majPrix(); }, { threshold: .2 });
+  ["catalogue", "contact"].forEach((id) => { const z = document.getElementById(id); if (z) obsPrix.observe(z); });
   if (guide && introEl) {
     new IntersectionObserver(([en]) => guide.classList.toggle("visible", !en.isIntersecting), { threshold: .15 }).observe(introEl);
     const obs = new IntersectionObserver((es) => es.forEach((en) => {
