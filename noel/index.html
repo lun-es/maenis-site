@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Commander les livres de Noël · Maënis Studio</title>
+<meta name="description" content="Coloriage cosy Noël et Noël autour du monde : 4 000 FCFA le livre, set de couleurs inclus. Livraison en 48 h à Douala et Yaoundé.">
+<meta property="og:title" content="Livres de Noël Maënis Studio">
+<meta property="og:description" content="4 000 FCFA le livre, set de couleurs inclus. Livraison en 48 h à Douala et Yaoundé.">
+<meta property="og:image" content="https://maenisstudio.com/images/noel/couv-monde.jpg">
+<meta name="theme-color" content="#b3202c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#b3202c;--bleu-clair:#fbf4ee;--citron:#1f7a4a;--citron-clair:#eaf5ee;--or:#d9a52b;--texte:#2a1a17;--gris:#6e5c57;--ligne:#ecdcd3;--vert:#1f9d55;--err:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--texte);font-family:"DM Sans",system-ui,sans-serif;font-size:19px;line-height:1.45;padding:0 16px 40px}
+main{max-width:520px;margin:0 auto}
+header{text-align:center;padding:26px 0 18px;position:relative}
+.guirlande{height:10px;margin:0 -16px;background:radial-gradient(circle at 8px 5px,var(--or) 3.5px,transparent 4px) 0 0/48px 10px,radial-gradient(circle at 24px 5px,var(--bleu) 3.5px,transparent 4px) 0 0/48px 10px,radial-gradient(circle at 40px 5px,var(--citron) 3.5px,transparent 4px) 0 0/48px 10px}
+header .flocon{color:#d8c4bd;font-size:22px;position:absolute;top:22px}
+.fin{background:var(--citron-clair)!important;border-color:var(--citron)!important}
+header .marque{color:var(--bleu);font-weight:700;font-size:15px;letter-spacing:.5px}
+h1{font-size:34px;line-height:1.1;color:var(--bleu);margin:6px 0 10px}
+header p{font-size:18px}
+.offre{display:inline-block;background:var(--citron);color:#fff;font-weight:700;border-radius:12px;padding:8px 14px;margin-top:12px;font-size:17px}
+h2{font-size:24px;color:var(--bleu);margin:0 0 14px}
+section{background:var(--bleu-clair);border-radius:20px;padding:20px 16px;margin-bottom:18px}
+.livre{background:#fff;border:2px solid var(--ligne);border-radius:16px;padding:12px;margin-bottom:12px}
+.livre:last-of-type{margin-bottom:0}
+.livre.choisi{border-color:var(--citron)}
+.images{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.images a{display:block}
+.images img{width:100%;height:160px;border-radius:10px;display:block;object-fit:cover;border:1px solid var(--ligne);background:#fff}
+.images img.page{object-position:50% 0}
+.bas{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.livre h3{font-size:19px;line-height:1.2;color:var(--texte)}
+.age{display:inline-block;background:var(--citron-clair);border:1px solid var(--citron);border-radius:8px;padding:2px 8px;font-weight:700;font-size:16px;margin-top:5px}
+.qte{display:flex;align-items:center;gap:12px}
+.qte button{width:46px;height:46px;border-radius:50%;border:0;background:var(--bleu);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.qte output{min-width:26px;text-align:center;font-size:24px;font-weight:800}
+label{display:block;font-weight:700;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;font:inherit;font-size:19px;color:var(--texte);background:#fff;border:2px solid var(--ligne);border-radius:14px;padding:14px;appearance:none;-webkit-appearance:none}
+input:focus,textarea:focus{outline:none;border-color:var(--bleu)}
+.erreur{border-color:var(--err)!important}
+.msg{color:var(--err);font-size:16px;margin-top:6px;display:none;font-weight:600}
+.villes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.villes button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ligne);background:#fff;color:var(--texte);border-radius:14px;padding:14px 8px;cursor:pointer}
+.villes button:last-child{grid-column:1/-1}
+.villes button.on{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.aide{font-size:16px;color:var(--gris);margin-top:6px}
+.saisie{position:relative}
+.props{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:2px solid var(--bleu);border-radius:14px;max-height:260px;overflow-y:auto;box-shadow:0 8px 24px rgba(20,35,61,.15)}
+.props button{display:flex;justify-content:space-between;width:100%;text-align:left;font:inherit;font-size:18px;color:var(--texte);background:none;border:0;border-top:1px solid var(--ligne);padding:14px;cursor:pointer}
+.props button:first-child{border-top:0}
+.props button span{color:var(--bleu);font-weight:700;font-size:16px}
+.cache{display:none!important}
+.total>div:not(.om){display:flex;justify-content:space-between;padding:5px 0}
+.total .grand{font-size:24px;font-weight:800;color:var(--bleu);border-top:2px solid var(--ligne);margin-top:8px;padding-top:12px}
+.om{background:#fff;border:2px solid var(--or);border-radius:16px;padding:16px;margin-top:16px}
+.om h3{font-size:21px;margin-bottom:8px}
+.om .l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ligne)}
+.om .l:first-of-type{border-top:0}
+.om .l small{display:block;color:var(--gris);font-size:15px}
+.om .l b{font-size:21px}
+.copier{flex:none;border:0;border-radius:12px;background:var(--bleu);color:#fff;font:inherit;font-size:16px;font-weight:700;padding:12px 14px;cursor:pointer}
+.btn{display:block;width:100%;border:0;border-radius:16px;font:inherit;font-size:20px;font-weight:800;padding:19px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.bleu{background:var(--bleu);color:#fff}
+.btn.wa{background:var(--vert);color:#fff}
+.fin{text-align:center;background:var(--citron-clair);border:2px solid var(--citron)}
+.fin .num{font-size:30px;font-weight:800;color:var(--bleu);margin:4px 0 12px}
+.fin p{margin-bottom:6px}
+footer{text-align:center;color:var(--gris);font-size:15px;margin-top:20px}
+footer a{color:var(--bleu)}
+</style>
+</head>
+<body>
+<div class="guirlande" aria-hidden="true"></div>
+<main>
+  <header>
+    <span class="flocon" style="left:4px" aria-hidden="true">❄</span><span class="flocon" style="right:4px" aria-hidden="true">❄</span>
+    <div class="marque">MAËNIS STUDIO</div>
+    <h1>Livres de Noël</h1>
+    <p>4&nbsp;000&nbsp;FCFA le livre, set de couleurs inclus.<br>Livraison en 48&nbsp;h à Douala et Yaoundé.</p>
+    <div class="offre">Dès 3 livres&nbsp;: 100&nbsp;FCFA de moins par livre</div>
+  </header>
+
+  <div id="formulaire">
+    <section>
+      <h2>1. Choisissez vos livres</h2>
+      <div class="livre" id="b-cosy">
+        <div class="images"><a href="../images/noel/couv-cosy.jpg" target="_blank" rel="noopener"><img loading="lazy" style="object-position:50% 72%" src="../images/noel/couv-cosy.jpg" alt="Couverture du livre Coloriage cosy Noël"></a><a href="../images/noel/cosy-1.jpg" target="_blank" rel="noopener"><img class="page" src="../images/noel/cosy-1.jpg" alt="Une page du livre Coloriage cosy Noël"></a></div>
+        <div class="bas"><div><h3>Coloriage cosy Noël</h3><div class="age">4 à 7 ans</div></div>
+          <div class="qte"><button type="button" data-l="cosy" data-d="-1" aria-label="Moins">−</button><output id="q-cosy">0</output><button type="button" data-l="cosy" data-d="1" aria-label="Plus">+</button></div></div>
+      </div>
+      <div class="livre" id="b-monde">
+        <div class="images"><a href="../images/noel/couv-monde.jpg" target="_blank" rel="noopener"><img loading="lazy" style="object-position:50% 50%" src="../images/noel/couv-monde.jpg" alt="Couverture du livre Noël autour du monde"></a><a href="../images/noel/monde-page.jpg" target="_blank" rel="noopener"><img class="page" src="../images/noel/monde-page-mini.jpg" alt="Une page du livre Noël autour du monde"></a></div>
+        <div class="bas"><div><h3>Noël autour du monde</h3><div class="age">8 à 13 ans</div></div>
+          <div class="qte"><button type="button" data-l="monde" data-d="-1" aria-label="Moins">−</button><output id="q-monde">0</output><button type="button" data-l="monde" data-d="1" aria-label="Plus">+</button></div></div>
+      </div>
+      <p class="aide">Touchez une image pour l'agrandir.</p>
+      <p class="msg" role="alert" id="m-livres">Choisissez au moins un livre.</p>
+    </section>
+
+    <section>
+      <h2>2. Vos coordonnées</h2>
+      <label for="nom">Votre nom</label>
+      <input id="nom" autocomplete="name">
+      <p class="msg" role="alert" id="m-nom">Écrivez votre nom.</p>
+      <label for="tel">Votre numéro WhatsApp</label>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX">
+      <p class="aide">Pour vous joindre et livrer votre commande.</p>
+      <p class="msg" role="alert" id="m-tel">Écrivez un numéro à 9 chiffres qui commence par 6.</p>
+      <label>Votre ville</label>
+      <div class="villes" id="villes">
+        <button type="button" class="on" data-v="Douala">Douala</button>
+        <button type="button" data-v="Yaoundé">Yaoundé</button>
+        <button type="button" data-v="Autre">Autre ville</button>
+      </div>
+      <div id="bloc-quartier">
+        <label for="quartier" style="margin-top:16px">Votre quartier</label>
+        <div class="saisie"><input id="quartier" autocomplete="off" placeholder="Tapez le début du nom"><div id="props" class="props cache"></div></div>
+        <p class="aide" id="q-info"></p>
+        <p class="msg" role="alert" id="m-quartier">Écrivez votre quartier.</p>
+      </div>
+      <div id="bloc-autre" class="cache">
+        <label for="autre" style="margin-top:16px">Quelle ville&nbsp;?</label>
+        <input id="autre">
+        <p class="aide">Envoi par agence&nbsp;: les frais vous seront confirmés sur WhatsApp.</p>
+        <p class="msg" role="alert" id="m-autre">Écrivez votre ville.</p>
+      </div>
+      <label for="repere" style="margin-top:16px">Repère pour le livreur</label>
+      <textarea id="repere" rows="2" placeholder="Ex. : après la pharmacie"></textarea>
+      <p class="msg" role="alert" id="m-repere">Donnez un repère.</p>
+    </section>
+
+    <section class="total">
+      <h2>3. Payez par Orange Money</h2>
+      <div><span>Livres (<span id="nb">0</span>)</span><span id="t-livres">0 FCFA</span></div>
+      <div id="l-remise" class="cache"><span>Réduction</span><span id="t-remise"></span></div>
+      <div><span>Livraison</span><span id="t-liv">500 FCFA</span></div>
+      <div class="grand"><span>Total</span><span id="t-total">0 FCFA</span></div>
+      <div class="om">
+        <h3>Envoyez le total à&nbsp;:</h3>
+        <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
+        <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
+        <div class="l"><div><small>Montant</small><b id="p-total">0 FCFA</b><small id="p-hors" class="cache" style="color:var(--bleu);font-weight:700">Sans la livraison&nbsp;: frais confirmés sur WhatsApp avant le paiement.</small></div><button type="button" class="copier" id="copier-montant" data-c="0">Copier</button></div>
+        <p class="aide" style="margin-top:8px">Gardez la capture d'écran du paiement&nbsp;: vous me l'enverrez sur WhatsApp à l'étape suivante.</p>
+      </div>
+    </section>
+
+    <button class="btn bleu" id="enregistrer" type="button">Enregistrer ma commande</button>
+  </div>
+
+  <section id="fin" class="fin cache">
+    <h2 id="f-titre">Commande enregistrée&nbsp;!</h2>
+    <p>Votre numéro client&nbsp;:</p>
+    <p class="num" id="f-client" aria-live="polite"></p>
+    <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
+    <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
+    <a class="btn wa" id="wa" href="#">Envoyer ma capture sur WhatsApp</a>
+    <p class="aide" style="margin-top:10px">Gardez votre numéro client&nbsp;: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro&nbsp;: joignez simplement la capture du paiement.</p>
+  </section>
+
+  <footer>Maënis Studio · <a href="https://wa.me/237690164222">WhatsApp +237 6 90 16 42 22</a></footer>
+</main>
+
+<noscript><p style="text-align:center;padding:16px">Pour commander, écrivez-nous sur <a href="https://wa.me/237690164222">WhatsApp +237 6 90 16 42 22</a>.</p></noscript>
+<script>
+// Frais de livraison à Douala depuis Logpom (Marie), distances OpenStreetMap à vol d'oiseau (01/12) : jusqu'à 4,5 km 500, de 4,5 à 8,5 km 1 000, au-delà 1 500.
+const DOUALA = [
+  ["Logpom",500],["Kotto",500],["Bonamoussadi",500],["Makepe",500],["Logbessou",500],["Ndogbong",500],["Ndoghem",500],["Beedi",500],["Cité des Palmiers",500],["Bangue",500],["PK8",500],["PK10",500],["PK12",500],["PK14",500],
+  ["Ndokoti",1000],["Nyalla",1000],["Logbaba",1000],["Cité SIC",1000],["Lendi",1000],["Bépanda",1000],["Akwa Nord",1000],["Bassa",1000],["Bonateki",1000],["Madagascar",1000],["Deido",1000],["Nylon",1000],["Mboppi",1000],["Dakar",1000],["Nkololoun",1000],["Bonaloka",1000],["Brazzaville",1000],["Ndogpassi",1000],["Japoma",1000],["Bilongue",1000],
+  ["Village",1500],["Akwa",1500],["New Bell",1500],["Cité Berge",1500],["Bali",1500],["Ange Raphaël",1500],["Bonadoumbé",1500],["Bonanjo",1500],["Bonapriso",1500],["Ngodi",1500],["Bonamikano",1500],["Yassa",1500],["Youpwe",1500],["Bonabéri",1500],["Sodiko",1500],["Mabanda",1500],["Bonendale",1500],["Ndobo",1500]
+].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
+const PRIX = 4000, LIV_YAOUNDE = 1500, WA = "237690164222";
+const BACKEND = "https://script.google.com/macros/s/AKfycbxt7iKnIFmk90N5JUa3fMgHipWMZYrdnSg4b5LclNijyj-GEB_qmdftjfT2FzAOyG4/exec";   // tableau des commandes, onglet « Livres Noël »
+const q = {cosy:0, monde:0};
+let ville = "Douala";
+const $ = id => document.getElementById(id);
+const fcfa = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+const sans = t => t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const sel = $("quartier"), props = $("props");
+function trouve(){ const v = sans(sel.value); return v ? DOUALA.find(([n]) => sans(n) === v) : null; }
+function proposer(){
+  const v = sans(sel.value);
+  const l = v ? DOUALA.filter(([n]) => sans(n).includes(v)).slice(0,8) : [];
+  props.innerHTML = l.map(([n,p]) => `<button type="button" data-n="${n}">${n}<span>${fcfa(p)}</span></button>`).join("");
+  props.classList.toggle("cache", !l.length || (l.length === 1 && sans(l[0][0]) === v));
+}
+sel.addEventListener("input", () => { erreur("quartier", true); proposer(); maj(); });
+sel.addEventListener("focus", proposer);
+sel.addEventListener("blur", () => setTimeout(() => props.classList.add("cache"), 350));
+props.addEventListener("pointerdown", e => e.preventDefault());
+props.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel.value = b.dataset.n; props.classList.add("cache"); maj(); });
+function livraison(){
+  if (ville === "Yaoundé") return LIV_YAOUNDE;
+  if (ville === "Autre") return null;
+  const f = trouve(); return f ? f[1] : (sel.value.trim() ? null : 500);
+}
+function remise(n){ return n >= 3 ? 100 * n : 0; }
+function calcul(){ const n = q.cosy + q.monde, l = n ? livraison() : 0, r = remise(n); return {n, l, r, t: n * PRIX - r + (l || 0)}; }
+function maj(){
+  $("q-cosy").textContent = q.cosy; $("q-monde").textContent = q.monde;
+  $("b-cosy").classList.toggle("choisi", q.cosy > 0); $("b-monde").classList.toggle("choisi", q.monde > 0);
+  const {n, l, r, t} = calcul();
+  $("nb").textContent = n; $("t-livres").textContent = fcfa(n * PRIX);
+  $("l-remise").classList.toggle("cache", !r); $("t-remise").textContent = "− " + fcfa(r);
+  $("t-liv").textContent = l === null ? "à confirmer" : fcfa(l);
+  $("t-total").textContent = fcfa(t) + (l === null ? " + livraison" : "");
+  $("p-total").textContent = fcfa(t); $("copier-montant").dataset.c = t; $("p-hors").classList.toggle("cache", l !== null);
+  $("bloc-quartier").classList.toggle("cache", ville !== "Douala");
+  $("bloc-autre").classList.toggle("cache", ville !== "Autre");
+  const f = trouve();
+  $("q-info").textContent = !sel.value.trim() ? "" : f ? "Livraison à " + f[0] + " : " + fcfa(f[1]) : "Quartier hors liste : les frais (500 à 1 500 FCFA) vous seront confirmés sur WhatsApp.";
+}
+document.querySelectorAll(".qte button").forEach(b => b.onclick = () => { q[b.dataset.l] = Math.max(0, Math.min(50, q[b.dataset.l] + +b.dataset.d)); erreur("livres", true); maj(); });
+document.querySelectorAll("#villes button").forEach(b => b.onclick = () => {
+  ville = b.dataset.v; document.querySelectorAll("#villes button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); erreur("quartier", true); erreur("autre", true); maj();
+});
+document.querySelectorAll(".copier").forEach(b => b.onclick = async () => {
+  try { await navigator.clipboard.writeText(b.dataset.c); } catch(e) { const t = document.createElement("textarea"); t.value = b.dataset.c; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const a = b.textContent; b.textContent = "Copié !"; setTimeout(() => b.textContent = a, 1400);
+});
+function erreur(id, ok){ $("m-"+id).style.display = ok ? "none" : "block"; const c = $(id); if (c) c.classList.toggle("erreur", !ok); return ok; }
+["nom","tel","autre","repere"].forEach(id => $(id).addEventListener("input", () => erreur(id, true)));
+function numero(){
+  const d = new Date(), c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = "";
+  for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)];
+  return "NOEL-" + String(d.getDate()).padStart(2,"0") + String(d.getMonth()+1).padStart(2,"0") + "-" + s;
+}
+let envoi = false;
+$("enregistrer").onclick = async () => {
+  if (envoi) return;
+  const tel = $("tel").value.replace(/\D/g,"").replace(/^(00)?237/,"").replace(/^0(?=6\d{8}$)/,"");
+  let ok = erreur("livres", q.cosy + q.monde > 0);
+  ok = erreur("nom", $("nom").value.trim().length > 1) && ok;
+  ok = erreur("tel", /^6\d{8}$/.test(tel)) && ok;
+  if (ville === "Douala") ok = erreur("quartier", sel.value.trim().length > 1) && ok;
+  if (ville === "Autre") ok = erreur("autre", $("autre").value.trim().length > 1) && ok;
+  ok = erreur("repere", $("repere").value.trim().length > 2) && ok;
+  if (!ok) { [...document.querySelectorAll('.msg')].find(m => m.style.display === "block" && m.offsetParent !== null).scrollIntoView({behavior:"smooth", block:"center"}); return; }
+  envoi = true; const bouton = $("enregistrer"); bouton.disabled = true; bouton.textContent = "Enregistrement en cours, patientez…";
+  const num = numero(), {n, l, r, t} = calcul();
+  const data = { action: "livres", suivi: num, nom: $("nom").value.trim(), whatsapp: tel, cosy: q.cosy, monde: q.monde,
+    ville: ville === "Autre" ? $("autre").value.trim() : ville, quartier: ville === "Douala" ? (trouve() ? trouve()[0] : sel.value.trim()) : "",
+    repere: $("repere").value.trim(), livres: n * PRIX, reduction: r, livraison: l, total: t };
+  let client = "";
+  for (let essai = 0; essai < 2 && !client; essai++) {
+    try {
+      const ctrl = new AbortController(), minuterie = setTimeout(() => ctrl.abort(), 20000);
+      const rep = await (await fetch(BACKEND, { method: "POST", body: JSON.stringify(data), signal: ctrl.signal })).json();
+      clearTimeout(minuterie);
+      if (rep && rep.ok && rep.client) client = String(rep.client);
+    } catch(e) {}
+  }
+  try { localStorage.setItem("maenis-noel-commande", JSON.stringify(Object.assign({client}, data))); } catch(e) {}
+  const total = fcfa(t).replace(/ /g, " ") + (l === null ? " + livraison" : "");
+  const texte = client ? "N° client : " + client + "\nCommande : " + num + "\nTotal : " + total
+    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + "Livraison : " + (data.quartier || data.ville) + ", " + data.repere;
+  $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(texte);
+  $("f-client").textContent = client || "donné sur WhatsApp";
+  $("f-titre").textContent = client ? "Commande enregistrée\u00a0!" : "Dernière étape\u00a0: envoyez-moi votre commande sur WhatsApp";
+  $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
+  $("f-cmd").textContent = num; $("f-total").textContent = total;
+  $("formulaire").classList.add("cache"); $("fin").classList.remove("cache");
+  window.scrollTo({top: 0, behavior: "smooth"});
+};
+try {
+  const enAttente = JSON.parse(localStorage.getItem("maenis-noel-commande") || "null");
+  if (enAttente && !enAttente.client && enAttente.suivi) {
+    const d = Object.assign({}, enAttente); delete d.client;
+    fetch(BACKEND, { method: "POST", body: JSON.stringify(d) }).then(r => r.json()).then(rep => {
+      if (rep && rep.ok && rep.client) localStorage.setItem("maenis-noel-commande", JSON.stringify(Object.assign({}, enAttente, {client: rep.client})));
+    }).catch(() => {});
+  }
+} catch(e) {}
+maj();
+</script>
+</body>
+</html>
