@@ -5,6 +5,8 @@
   const M = window.MARWIL;
   const css = `
   .resa { border: 0; padding: 0; margin: auto; width: min(560px, 100vw); max-height: 100dvh; background: var(--fond); color: var(--encre); }
+  .resa.vieux { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; width: 100%; max-width: 560px; max-height: 100vh; overflow: auto; -webkit-overflow-scrolling: touch; box-shadow: 0 0 0 200vmax rgba(23, 19, 15, .45); }
+  .resa.vieux[open] { display: block; }
   .resa::backdrop { background: rgba(23, 19, 15, .45); backdrop-filter: blur(4px); }
   @media (max-width: 600px) { .resa { margin: auto 0 0; width: 100vw; max-width: 100vw; } }
   .resa .in { padding: 28px max(20px, env(safe-area-inset-left)) calc(28px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 22px; }
@@ -50,6 +52,12 @@
 
   const dlg = document.createElement("dialog"); dlg.className = "resa"; dlg.setAttribute("aria-labelledby", "resaT");
   document.body.append(dlg);
+  // anciens Safari (avant iOS 15.4) : la fenêtre <dialog> n'existe pas, on l'imite avec un panneau fixe en bas de l'écran
+  if (!dlg.showModal) {
+    dlg.classList.add("vieux");
+    dlg.showModal = () => { dlg.setAttribute("open", ""); document.documentElement.style.overflow = "hidden"; };
+    dlg.close = () => { dlg.removeAttribute("open"); document.documentElement.style.overflow = ""; };
+  }
   const fermer = '<button class="x" type="button" aria-label="Fermer" data-fermer><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   dlg.addEventListener("click", e => { if (e.target === dlg || e.target.closest("[data-fermer]")) dlg.close(); });
   let cmd = null;

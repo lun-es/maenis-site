@@ -235,7 +235,7 @@ function suivre() {
   titre.style.opacity = 1 - entre(p, 0.04, 0.2); ombre.style.opacity = 1 - entre(p, 0, 0.18);
   fin.classList.toggle("vu", p > 0.82);
 }
-new ResizeObserver(() => { mesurer(); suivre(); }).observe(couv); mesurer();
+if (window.ResizeObserver) new ResizeObserver(() => { mesurer(); suivre(); }).observe(couv); else addEventListener("resize", () => { mesurer(); suivre(); }); mesurer();
 addEventListener("scroll", suivre, { passive: true }); suivre();
 function ecran(c) {
   // écran de verrouillage (redessiné chaque minute : la date et l'heure suivent l'heure du téléphone qui regarde) : fond aux couleurs du téléphone, heure, notification Maison Marwil, boutons du bas
