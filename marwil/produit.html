@@ -181,10 +181,11 @@ function peindre() {
   const ac = p == null ? null : Math.round(p * M.acompte / 1000) * 1000;
   const couleurs = mu ? noms().join(", sinon ") : (plusieursCouleurs ? c.nom : "");
   const resume = [mod.nom, sto ? M.go(sto) : "", couleurs, etatsDispo.length > 1 || etat !== "neuf" ? e.nom : "", express ? `livraison express ${M.express.delai}` : ""].filter(Boolean).join(", ");
-  const estime = p != null && (etat !== "neuf" || (M.neufEstime || []).includes(`${mod.id}|${sto}`));
-  $("lTotal").textContent = estime ? "Prix estimé" : "Prix total";
-  $("estime").hidden = !estime;
-  if (estime) $("estime").textContent = `Selon les offres du moment pour cet état (relevé du ${M.releve}). Le prix exact vous est confirmé sur WhatsApp avant l’acompte.`;
+  // prix fixe : plus de fourchette (le prix affiché est le maximum, il couvre les variations des offres à Paris)
+  const estime = false, fixe = p != null && etat !== "neuf";
+  $("lTotal").textContent = "Prix total";
+  $("estime").hidden = !fixe;
+  if (fixe) $("estime").textContent = "Prix fixe : il n’augmentera pas, même si les prix montent à Paris.";
   const tTxt = p == null ? "Sur demande" : estime ? M.fcfaFourchette(p) : M.fcfa(p);
   if ($("total").textContent !== tTxt) rouler($("total"), tTxt);
   $("total").classList.toggle("fourchette", !!estime);
