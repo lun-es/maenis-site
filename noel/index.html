@@ -74,6 +74,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--bleu)}
 .fin p{margin-bottom:6px}
 footer{text-align:center;color:var(--gris);font-size:15px;margin-top:20px}
 footer a{color:var(--bleu)}
+.indic{display:flex;align-items:stretch;border:2px solid var(--ligne);border-radius:14px;background:#fff;overflow:hidden}
+.indic:focus-within{border-color:var(--bleu)}
+.indic span{display:flex;align-items:center;padding:0 12px;background:var(--bleu-clair);font-weight:700;border-right:2px solid var(--ligne)}
+.indic input{border:0;border-radius:0}
+.indic input.erreur{box-shadow:inset 0 0 0 2px var(--err)}
 </style>
 </head>
 <body>
@@ -106,20 +111,20 @@ footer a{color:var(--bleu)}
 
     <section>
       <h2>2. Vos coordonnées</h2>
-      <label for="nom">Votre nom</label>
-      <input id="nom" autocomplete="name">
-      <p class="msg" role="alert" id="m-nom">Écrivez votre nom.</p>
-      <label for="tel">Votre numéro WhatsApp</label>
-      <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX">
-      <p class="aide">Pour vous joindre et livrer votre commande.</p>
-      <p class="msg" role="alert" id="m-tel">Écrivez votre numéro WhatsApp (Cameroun&nbsp;: 6XX XX XX XX ; France&nbsp;: 06 ou 07…).</p>
-      <label>Votre ville</label>
+      <label>Où livrer&nbsp;?</label>
       <div class="villes" id="villes">
         <button type="button" class="on" data-v="Douala">Douala</button>
         <button type="button" data-v="Yaoundé">Yaoundé</button>
         <button type="button" data-v="Autre">Autre ville</button>
         <button type="button" data-v="France">France</button>
       </div>
+      <label for="nom" style="margin-top:16px">Votre nom</label>
+      <input id="nom" autocomplete="name">
+      <p class="msg" role="alert" id="m-nom">Écrivez votre nom.</p>
+      <label for="tel">Votre numéro WhatsApp</label>
+      <div class="indic"><span id="indicatif">+237</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="6XX XX XX XX"></div>
+      <p class="aide">Pour vous joindre et livrer votre commande.</p>
+      <p class="msg" role="alert" id="m-tel">Écrivez votre numéro WhatsApp sans l'indicatif.</p>
       <div id="bloc-quartier">
         <label for="quartier" style="margin-top:16px">Votre quartier</label>
         <div class="saisie"><input id="quartier" autocomplete="off" placeholder="Tapez le début du nom"><div id="props" class="props cache"></div></div>
@@ -255,6 +260,7 @@ function maj(){
   $("t-total").textContent = fcfa(t) + (l === null ? " + livraison" : "");
   $("p-total").textContent = fcfa(t); $("copier-montant").dataset.c = t; $("p-hors").classList.toggle("cache", l !== null);
   const fr = ville === "France";
+  $("indicatif").textContent = fr ? "+33" : "+237"; $("tel").placeholder = fr ? "6 12 34 56 78" : "6XX XX XX XX";
   ["bloc-code","om","bloc-repere"].forEach(id => $(id).classList.toggle("cache", fr)); ["bloc-france","pp"].forEach(id => $(id).classList.toggle("cache", !fr));
   $("titre-paie").textContent = fr ? "3. Payez par PayPal" : "3. Payez par Orange Money";
   if (fr) { $("t-livres").textContent = euros(n * PRIX_FR); $("t-liv").textContent = "incluse"; $("t-total").textContent = euros(t); $("l-remise").classList.add("cache"); $("l-promo").classList.add("cache");
@@ -283,7 +289,7 @@ let envoi = false;
 $("enregistrer").onclick = async () => {
   if (envoi) return;
   const brut = $("tel").value.replace(/\D/g,""), fr = ville === "France";
-  const tel = fr ? brut.replace(/^0033/,"33").replace(/^0(?=[67]\d{8}$)/,"33") : brut.replace(/^(00)?237/,"").replace(/^0(?=6\d{8}$)/,"");
+  const tel = fr ? "33" + brut.replace(/^(00)?33(?=\d{9}$)/,"").replace(/^0(?=[67]\d{8}$)/,"") : brut.replace(/^(00)?237/,"").replace(/^0(?=6\d{8}$)/,"");
   let ok = erreur("livres", q.cosy + q.monde > 0);
   ok = erreur("nom", $("nom").value.trim().length > 1) && ok;
   ok = erreur("tel", fr ? /^33[67]\d{8}$/.test(tel) : /^6\d{8}$/.test(tel)) && ok;
