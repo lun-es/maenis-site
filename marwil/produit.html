@@ -159,17 +159,24 @@ if (mod.forme === "photo") vue = vuePhoto();
 else vue = import("./telephone3d.js").then(m => m.telephone($("vue"), { forme: mod.forme, couleur: coul, interactif: true, recul: 0.5 })).catch(() => { $("vue").querySelectorAll("canvas").forEach(c => c.remove()); return vuePhoto(); });
 
 function peindre() {
+  // capacités proposées : seulement celles qui ont un prix dans cet état (ex. iPhone 16 neuf : 128 Go seulement)
+  const stosDispo = mod.stockages.filter(s => M.prixDe(mod, etat, s) != null);
+  const stos = stosDispo.length ? stosDispo : mod.stockages;
+  if (sto != null && !stos.includes(sto)) sto = stos[0];
+  // couleurs proposées : en neuf, seulement celles en stock à Paris (relevé), sinon toutes
+  const dispo = (etat === "neuf" && M.neufCouleurs && M.neufCouleurs[mod.id + "|" + sto]) || mod.couleurs;
+  prefs = prefs.filter(k => dispo.includes(k)); if (!prefs.length) prefs = [dispo[0]]; if (!dispo.includes(coul)) coul = prefs[0];
   const c = M.couleurs[coul], e = M.etats[etat], mu = multi();
   M.univers(coul);
   vue.then(t => t.montrer(mod.forme, coul));
   $("etats").innerHTML = etatsDispo.map(k => `<button type="button" data-e="${k}" aria-pressed="${k === etat}">${M.etats[k].nom}</button>`).join("");
   $("lEtat").textContent = e.nom;
   $("dEtat").textContent = `${e.d} ${mod.categorie === "iphone" || mod.categorie === "samsung" || mod.categorie === "macbook" ? "Batterie " + e.batterie + ". " : ""}Garantie ${e.garantie}.`;
-  $("sws").innerHTML = mod.couleurs.map(k => { const r = prefs.indexOf(k); return `<button type="button" class="sw" data-c="${k}" style="--c:${M.couleurs[k].dos}" aria-label="${M.couleurs[k].nom}${mu && r >= 0 ? ", choix " + (r + 1) : ""}" aria-pressed="${mu ? r >= 0 : k === coul}">${mu && r >= 0 ? `<span class="rang" aria-hidden="true">${r + 1}</span>` : ""}</button>`; }).join("");
+  $("sws").innerHTML = dispo.map(k => { const r = prefs.indexOf(k); return `<button type="button" class="sw" data-c="${k}" style="--c:${M.couleurs[k].dos}" aria-label="${M.couleurs[k].nom}${mu && r >= 0 ? ", choix " + (r + 1) : ""}" aria-pressed="${mu ? r >= 0 : k === coul}">${mu && r >= 0 ? `<span class="rang" aria-hidden="true">${r + 1}</span>` : ""}</button>`; }).join("");
   $("aideCouleur").hidden = !mu;
   $("lCouleur").innerHTML = mu ? `Couleurs, par ordre de préférence : <b>${noms().join(", ")}</b>` : `Couleur : <b>${c.nom}</b>`;
   if (!mu || prefs.length >= 2) $("manque").textContent = "";
-  $("stos").innerHTML = mod.stockages.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === sto}">${M.go(s)}</button>`).join("");
+  $("stos").innerHTML = stos.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === sto}">${M.go(s)}</button>`).join("");
   $("lSto").textContent = sto ? M.go(sto) : "";
 
   const p0 = M.prixDe(mod, etat, sto), p = p0 == null ? null : p0 + (express ? supExpress : 0);

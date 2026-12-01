@@ -24,6 +24,8 @@ window.MARWIL = {
   // livraison express (UPS ou Chronopost, 2 à 4 jours de vol) : supplément par catégorie en FCFA ; 0 = option cachée
   express: { delai: "7 jours", supplement: {} },   // CACHÉ en attendant la décision de Marie (25/11). Montants prévus : iphone, samsung, airpods, accessoires 45000 ; ipad 55000 ; macbook 75000
   neufEstime: ["macbook-pro-16-m4-pro|512", "ipad-pro-13-m5|256", "ipad-air-13-m4|128", "iphone-18-pro|1024", "macbook-air-13-m5|1024", "macbook-air-13-m5|2048", "macbook-air-15-m5|1024", "macbook-air-15-m5|2048", "macbook-pro-14-m6|2048", "macbook-pro-16-m5-pro|2048", "macbook-pro-14-m5|1024", "macbook-pro-14-m5|2048", "macbook-pro-16-m4-pro|1024", "macbook-pro-16-m4-pro|2048", "ipad-pro-13-m5|512", "ipad-pro-13-m5|1024", "ipad-pro-13-m5|2048", "ipad-pro-11-m5|512", "ipad-pro-11-m5|1024", "ipad-pro-11-m5|2048", "ipad-air-13-m4|256", "ipad-air-13-m4|512", "ipad-air-13-m4|1024", "ipad-air-11-m4|256", "ipad-air-11-m4|512", "ipad-air-11-m4|1024", "ipad-mini-a20-pro|256", "ipad-mini-a20-pro|512", "ipad-a16|256", "ipad-a16|512", "galaxy-s26-ultra|1024"],   // versions neuves dont le prix d’achat est estimé (rempli par grille-prix/vers-site.js)
+  // neuf en stock dans certaines couleurs seulement (relevé du 01/12/2026) : les autres couleurs ne sont pas proposées en neuf
+  neufCouleurs: { "iphone-17-pro|256": ["orange"], "iphone-17-pro|512": ["orange", "argentpro"], "iphone-17-pro-max|256": ["orange"] },
   releve: "25/11/2026",   // date du dernier relevé des prix d’achat (jamais montré avec le nom des revendeurs)
 
   etats: {
@@ -242,11 +244,11 @@ window.MARWIL = {
     { categorie: "iphone", id: "iphone-17-pro", nom: "iPhone 17 Pro", forme: "pro", annee: 2025,
       infos: "Écran 6,3 pouces · triple capteur photo",
       couleurs: ["orange", "intense", "argentpro"], stockages: [256, 512, 1024],
-      prix: { premium: { 256: 950000, 512: 1070000, 1024: 1280000 }, parfait: { 256: 905000, 512: 1020000, 1024: 1220000 }, tbe: { 256: 905000, 512: 985000, 1024: 1180000 } } },
+      prix: { neuf: { 256: 1075000, 512: 1285000 }, premium: { 256: 950000, 512: 1070000, 1024: 1280000 }, parfait: { 256: 905000, 512: 1020000, 1024: 1220000 }, tbe: { 256: 905000, 512: 985000, 1024: 1180000 } } },
     { categorie: "iphone", id: "iphone-17-pro-max", nom: "iPhone 17 Pro Max", forme: "pro", annee: 2025,
       infos: "Écran 6,9 pouces · triple capteur photo",
       couleurs: ["orange", "intense", "argentpro"], stockages: [256, 512, 1024, 2048],
-      prix: { premium: { 256: 1065000, 512: 1130000, 1024: 1350000, 2048: 1685000 }, parfait: { 256: 1020000, 512: 1075000, 1024: 1285000, 2048: 1605000 }, tbe: { 256: 975000, 512: 1060000, 1024: 1265000, 2048: 1580000 } } },
+      prix: { neuf: { 256: 1200000, 512: 1415000 }, premium: { 256: 1065000, 512: 1130000, 1024: 1350000, 2048: 1685000 }, parfait: { 256: 1020000, 512: 1075000, 1024: 1285000, 2048: 1605000 }, tbe: { 256: 975000, 512: 1060000, 1024: 1265000, 2048: 1580000 } } },
     { categorie: "iphone", id: "iphone-17", nom: "iPhone 17", forme: "classique", annee: 2025,
       infos: "Écran 6,3 pouces · double capteur photo",
       couleurs: ["lavande", "sauge", "brume", "blanc", "noir"], stockages: [256, 512],
@@ -262,7 +264,7 @@ window.MARWIL = {
     { categorie: "iphone", id: "iphone-16", nom: "iPhone 16", forme: "classique", annee: 2024,
       infos: "Écran 6,1 pouces · double capteur photo",
       couleurs: ["outremer", "sarcelle", "rose", "blanc16", "noir16"], stockages: [128, 256, 512],
-      prix: { premium: { 128: 550000, 256: 675000, 512: 805000 }, parfait: { 128: 525000, 256: 640000, 512: 765000 }, tbe: { 128: 525000, 256: 605000, 512: 720000 } } },
+      prix: { neuf: { 128: 895000 }, premium: { 128: 550000, 256: 675000, 512: 805000 }, parfait: { 128: 525000, 256: 640000, 512: 765000 }, tbe: { 128: 525000, 256: 605000, 512: 720000 } } },
     { categorie: "iphone", id: "iphone-16-plus", nom: "iPhone 16 Plus", forme: "classique", annee: 2024,
       infos: "Écran 6,7 pouces · double capteur photo",
       couleurs: ["outremer", "sarcelle", "rose", "blanc16", "noir16"], stockages: [128, 256, 512],
@@ -490,7 +492,7 @@ window.MARWIL = {
     { categorie: "samsung", id: "galaxy-s25", nom: "Galaxy S25", forme: "photo", annee: 2025,
       infos: "Écran 6,2 pouces · batterie 4 000 mAh · 12 Go de mémoire",
       couleurs: ["s25-bleunuit", "s25-bleuclair", "s25-vertdeau", "s25-gris"], stockages: [128, 256],
-      prix: { premium: { 128: 410000, 256: 510000 }, parfait: { 128: 395000, 256: 490000 }, tbe: { 128: 395000, 256: 465000 } } },
+      prix: { neuf: { 128: 795000 }, premium: { 128: 410000, 256: 510000 }, parfait: { 128: 395000, 256: 490000 }, tbe: { 128: 395000, 256: 465000 } } },
     { categorie: "samsung", id: "galaxy-s25-ultra", nom: "Galaxy S25 Ultra", forme: "photo", annee: 2025,
       infos: "Écran 6,9 pouces · capteur principal 200 Mpx · stylet S Pen intégré · cadre en titane",
       couleurs: ["s25u-noirtitane", "s25u-gristitane", "s25u-bleutitane", "s25u-argenttitane"], stockages: [256, 512, 1024],
