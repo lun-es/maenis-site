@@ -83,8 +83,9 @@
 
 
 /* couverture vivante : le téléphone posé contre la pierre se lève et s'allume */
-body .accueil { height: 260vh; }
-body .accueil .wrap { position: sticky; top: var(--hdr, 64px); }
+html.couv-prete body .accueil { height: 260vh; }
+html.couv-prete body .accueil .wrap { position: sticky; top: var(--hdr, 64px); }
+html:not(.couv-prete) .couv-ombre, html:not(.couv-prete) .couv-fin { display: none; }
 .couv-3d { position: absolute; inset: 0; z-index: 1; }
 .couv-ombre { position: absolute; z-index: 0; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(60,40,25,.45), transparent); filter: blur(4px); pointer-events: none; }
 .couv-fin { position: absolute; left: 0; right: 0; bottom: 138px; z-index: 2; text-align: center; padding-inline: 24px; font-family: var(--f-display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(22px, 5.8vw, 44px); line-height: 1.1; color: #1F1A17; opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .8s var(--lent); }
@@ -103,7 +104,7 @@ body .accueil .wrap { position: sticky; top: var(--hdr, 64px); }
       <p class="lead">Livrés en main propre à Douala et Yaoundé. Neufs ou reconditionnés, avec facture et garantie.</p>
       <div class="chemins"><a class="btn" href="collection.html">Voir les produits</a><a class="btn clair" href="suivi.html">Suivre ma commande</a></div>
     </div>
-    <div class="photo-pierre" id="couv"><img id="couvImg" src="images/couverture-pierre-683.webp" srcset="images/couverture-pierre-683.webp 683w, images/couverture-pierre.webp 1024w" sizes="(min-width: 900px) 760px, 100vw" alt="" fetchpriority="high"><div class="couv-ombre" id="couvOmbre" aria-hidden="true"></div><div class="couv-3d" id="couv3d" role="img" aria-label="iPhone posé contre un bloc de pierre, qui se lève et s’allume"></div><p class="couv-fin" id="couvFin">Il s’allume pour la première fois <b>chez vous.</b></p><div class="boutons"><a class="btn" href="collection.html">Voir les produits</a><a class="btn clair" href="suivi.html">Suivre ma commande</a></div></div>
+    <div class="photo-pierre" id="couv"><img id="couvImg" src="images/accueil-pierre-683.webp" srcset="images/accueil-pierre-683.webp 683w, images/accueil-pierre.webp 1024w" sizes="(min-width: 900px) 760px, 100vw" alt="" fetchpriority="high"><div class="couv-ombre" id="couvOmbre" aria-hidden="true"></div><div class="couv-3d" id="couv3d" role="img" aria-label="iPhone posé contre un bloc de pierre, qui se lève et s’allume"></div><p class="couv-fin" id="couvFin">Il s’allume pour la première fois <b>chez vous.</b></p><div class="boutons"><a class="btn" href="collection.html">Voir les produits</a><a class="btn clair" href="suivi.html">Suivre ma commande</a></div></div>
     <p class="sous-photo">Livrés en main propre à Douala et Yaoundé. Neufs ou reconditionnés, avec facture et garantie.</p>
     <div class="cadre rise" id="vitrine" style="animation-delay:.2s" aria-roledescription="carrousel" aria-label="Produits phares">
       <div class="scene"><div class="studio"><div class="ombre"></div></div><div class="portee" aria-hidden="true"><span></span></div><a class="objet" id="lienVitrine" href="produit.html?m=iphone-18-pro" aria-label="Voir l’iPhone 18 Pro"><span class="flotte"><img class="v" src="images/accueil-bourgogne.webp" alt="iPhone 18 Pro, couleur Bourgogne" fetchpriority="high"><img class="v" alt="" style="opacity:0"><span class="reflet" aria-hidden="true"></span></span></a></div>
@@ -268,6 +269,11 @@ function ecran(c) {
   if (window.MARWIL_MONO) { const im = new Image(); im.onload = () => { g.drawImage(im, nx + 40, ny + 62, 96, 68); c._maj = true; }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MARWIL_MONO.replace(/currentColor/g, "#5A1E2B")); }
   c._maj = true; return c;
 }
+// anciens Safari (avant iOS 16) : pas de roundRect sur les toiles, on le remplace par un rectangle aux coins arrondis
+if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) { r = Math.min(+r || 0, w / 2, h / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath(); };
+// la 3D ne démarre que si l'appareil sait la faire ; sinon la photo du téléphone sur la pierre reste affichée
+try {
+const vide = new Image(); vide.src = "images/couverture-pierre-683.webp"; vide.srcset = "images/couverture-pierre-683.webp 683w, images/couverture-pierre.webp 1024w"; vide.sizes = img.sizes;
 const { telephone } = await import("./telephone3d.js");
 const toile = ecran(); setInterval(() => ecran(toile), 30000);
 await telephone(boite, { forme: "pro", couleur: "orange", recul: RECUL, ecran: toile,
@@ -279,7 +285,12 @@ await telephone(boite, { forme: "pro", couleur: "orange", recul: RECUL, ecran: t
     return { x: mel(a.x, b.x, lever), y: mel(a.y, b.y, lever) + flot, z: mel(a.z, b.z, lever),
       rx: mel(-0.06, 0, lever), ry: mel(-0.28, 0, lever) + Math.PI * tourner + 0.15 * Math.sin(Math.PI * tourner), rz: mel(PH.rz, 0, lever), ecran: allume };
   } });
-document.documentElement.classList.add("couv-prete");
+// le téléphone 3D est prêt : on retire le téléphone de la photo au moment où il apparaît
+await vide.decode().catch(() => {});
+await new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(ok)));
+img.srcset = vide.srcset; img.src = vide.src;
+document.documentElement.classList.add("couv-prete"); mesurer(); suivre();
+} catch (e) { boite.textContent = ""; }
 </script>
 </body>
 </html>

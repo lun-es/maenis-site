@@ -1,9 +1,9 @@
 // Téléphone en 3D (three.js), posé dans un conteneur de la page. Il tourne au doigt et prend la couleur choisie.
 // Modèles (CC BY 4.0) : « iPhone 16 Ultramarine » par EV_car2013 (forme classique), « iPhone 17 Pro » par Ranguel (forme pro).
-import * as THREE from "three";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/+esm";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js/+esm";
+import { RoomEnvironment } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/environments/RoomEnvironment.js/+esm";
+import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js/+esm";
 
 const BASE = new URL(".", import.meta.url).href;
 const FICHIERS = { classique: BASE + "modeles/iphone-16.glb", pro: BASE + "modeles/iphone-pro.glb" };

@@ -100,7 +100,6 @@
 <script src="monogramme.js"></script>
 <script src="commun.js"></script>
 <script src="reservation.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 // le prix roule comme un compteur : chaque nombre passe de l'ancienne valeur à la nouvelle
 function rouler(el, cible) {
@@ -147,16 +146,16 @@ if ((M.disponibles || []).includes(mod.id)) $("dispo").hidden = false;
 
 // visuel : 3D pour les iPhone 16 à 18 Pro, photo pour les autres produits
 let vue;
-if (mod.forme === "photo") {
+function vuePhoto() {
   const im = new Image(); im.className = "photo"; const rf = document.createElement("span"); rf.className = "reflet change"; rf.setAttribute("aria-hidden", "true"); $("vue").append(im, rf);
   // fondu entre deux couleurs : l'image s'efface, la nouvelle apparaît une fois chargée
   let premiere = true;
   im.addEventListener("load", () => { im.classList.remove("change"); $("vue").style.setProperty("--m", `url("${im.getAttribute("src")}")`); rf.classList.remove("change"); });
-  vue = new Promise(ok => { const t = { montrer: (f, c) => { const src = `images/${mod.id}-${c}.webp`; if (im.getAttribute("src") === src) return; if (premiere) { premiere = false; im.src = src; } else { im.classList.add("change"); rf.classList.add("change"); setTimeout(() => { im.src = src; }, 180); } im.alt = `${mod.nom}, ${M.couleurs[c].nom}`; } }; im.addEventListener("load", () => ok(t), { once: true }); t.montrer(null, coul); });
-} else {
-  const { telephone } = await import("./telephone3d.js");
-  vue = telephone($("vue"), { forme: mod.forme, couleur: coul, interactif: true, recul: 0.5 });
+  return new Promise(ok => { const t = { montrer: (f, c) => { const src = `images/${mod.id}-${c}.webp`; if (im.getAttribute("src") === src) return; if (premiere) { premiere = false; im.src = src; } else { im.classList.add("change"); rf.classList.add("change"); setTimeout(() => { im.src = src; }, 180); } im.alt = `${mod.nom}, ${M.couleurs[c].nom}`; } }; im.addEventListener("load", () => ok(t), { once: true }); t.montrer(null, coul); });
 }
+// la 3D a besoin d'un appareil récent : si elle ne démarre pas (ancien iPhone, Safari ancien), on montre la photo
+if (mod.forme === "photo") vue = vuePhoto();
+else vue = import("./telephone3d.js").then(m => m.telephone($("vue"), { forme: mod.forme, couleur: coul, interactif: true, recul: 0.5 })).catch(() => { $("vue").querySelectorAll("canvas").forEach(c => c.remove()); return vuePhoto(); });
 
 function peindre() {
   const c = M.couleurs[coul], e = M.etats[etat], mu = multi();
