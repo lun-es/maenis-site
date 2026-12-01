@@ -157,9 +157,12 @@ footer a{color:var(--bleu)}
       <div><span>Livraison</span><span id="t-liv">500 FCFA</span></div>
       <div class="grand"><span>Total</span><span id="t-total">0 FCFA</span></div>
       <div class="om cache" id="pp">
-        <h3>Paiement depuis la France</h3>
-        <div class="l"><div><small>Montant</small><b id="pp-total">0 €</b></div></div>
-        <p class="aide" style="margin-top:8px">Enregistrez votre commande&nbsp;: je vous indique sur WhatsApp comment payer.</p>
+        <h3>Payez par PayPal</h3>
+        <div class="l"><div><small>Montant à saisir dans PayPal</small><b id="pp-total">0 €</b></div><button type="button" class="copier" id="pp-copier" data-c="0">Copier</button></div>
+        <a class="btn bleu" href="https://www.paypal.com/qrcodes/p2pqrc/7UQK69Y467Z9Y" target="_blank" rel="noopener" style="margin-top:8px">Payer par PayPal</a>
+        <p class="aide" style="margin-top:10px;text-align:center">Ou scannez ce code avec l'appli PayPal&nbsp;:</p>
+        <img src="../images/noel/paypal-qr.png" alt="QR code PayPal de Maënis Studio" style="display:block;width:170px;height:170px;margin:6px auto 0;border-radius:12px" loading="lazy">
+        <p class="aide" style="margin-top:8px">Gardez la capture d'écran du paiement&nbsp;: vous me l'enverrez sur WhatsApp à l'étape suivante.</p>
       </div>
       <div class="om" id="om">
         <h3>Envoyez le total à&nbsp;:</h3>
@@ -180,9 +183,9 @@ footer a{color:var(--bleu)}
     <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
     <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
     <div class="om cache" id="f-pp" style="text-align:left;margin:0 0 16px">
-      <h3>Paiement depuis la France</h3>
-      <div class="l"><div><small>Montant</small><b id="f-pp-total"></b></div></div>
-      <p class="aide" style="margin-top:8px">Envoyez-moi votre commande sur WhatsApp&nbsp;: je vous réponds avec le moyen de paiement.</p>
+      <h3>Rappel du paiement PayPal</h3>
+      <div class="l"><div><small>Montant à saisir dans PayPal</small><b id="f-pp-total"></b></div></div>
+      <a class="btn bleu" href="https://www.paypal.com/qrcodes/p2pqrc/7UQK69Y467Z9Y" target="_blank" rel="noopener" style="margin-top:8px">Payer par PayPal</a>
     </div>
     <div class="om" id="f-om" style="text-align:left;margin:0 0 16px">
       <h3>Rappel du paiement Orange Money</h3>
@@ -206,7 +209,7 @@ const DOUALA = [
   ["Village",1500],["Akwa",1500],["New Bell",1500],["Cité Berge",1500],["Bali",1500],["Ange Raphaël",1500],["Bonadoumbé",1500],["Bonanjo",1500],["Bonapriso",1500],["Ngodi",1500],["Bonamikano",1500],["Yassa",1500],["Youpwe",1500],["Bonabéri",1500],["Sodiko",1500],["Mabanda",1500],["Bonendale",1500],["Ndobo",1500]
 ].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
 const PRIX = 4000, LIV_YAOUNDE = 1500, WA = "237690164222";
-const PRIX_FR = 19;   // France : 19 € le livre, livraison incluse, sans remise ni code ; paiement indiqué par Marie sur WhatsApp (pas de PayPal, Marie 01/12)
+const PRIX_FR = 19;   // France : 19 € le livre, livraison incluse, sans remise ni code ; paiement PayPal (QR code de Marie, 01/12 : lien p2pqrc, montant saisi par le client)
 const euros = n => String(n).replace(".", ",") + "\u00a0€";
 
 const BACKEND = "https://script.google.com/macros/s/AKfycbxt7iKnIFmk90N5JUa3fMgHipWMZYrdnSg4b5LclNijyj-GEB_qmdftjfT2FzAOyG4/exec";   // tableau des commandes, onglet « Livres Noël »
@@ -253,9 +256,9 @@ function maj(){
   $("p-total").textContent = fcfa(t); $("copier-montant").dataset.c = t; $("p-hors").classList.toggle("cache", l !== null);
   const fr = ville === "France";
   ["bloc-code","om","bloc-repere"].forEach(id => $(id).classList.toggle("cache", fr)); ["bloc-france","pp"].forEach(id => $(id).classList.toggle("cache", !fr));
-  $("titre-paie").textContent = fr ? "3. Paiement" : "3. Payez par Orange Money";
+  $("titre-paie").textContent = fr ? "3. Payez par PayPal" : "3. Payez par Orange Money";
   if (fr) { $("t-livres").textContent = euros(n * PRIX_FR); $("t-liv").textContent = "incluse"; $("t-total").textContent = euros(t); $("l-remise").classList.add("cache"); $("l-promo").classList.add("cache");
-    $("pp-total").textContent = euros(t); }
+    $("pp-total").textContent = euros(t); $("pp-copier").dataset.c = String(t); }
   $("bloc-quartier").classList.toggle("cache", ville !== "Douala");
   $("bloc-autre").classList.toggle("cache", ville !== "Autre");
   const f = trouve();
@@ -310,7 +313,7 @@ $("enregistrer").onclick = async () => {
   $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(texte);
   $("f-client").textContent = client || "donné sur WhatsApp";
   $("f-titre").textContent = client ? "Commande enregistrée\u00a0!" : "Dernière étape\u00a0: envoyez-moi votre commande sur WhatsApp";
-  $("f-aide").textContent = fr ? "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: envoyez-la, je vous réponds avec le moyen de paiement." : client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
+  $("f-aide").textContent = fr ? "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement PayPal." : client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
   $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
   $("f-cmd").textContent = num; $("f-total").textContent = total;
   $("f-montant").textContent = fcfa(t); $("f-copier").dataset.c = t;
