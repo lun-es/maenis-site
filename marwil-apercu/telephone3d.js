@@ -49,20 +49,29 @@ function preparer(gltf, forme) {
   return { tenue, teintes, taille: s, boite: box };
 }
 
-// écran : un plan collé sur la face avant, noir quand il est éteint, image de verrouillage quand il s'allume
+// écran : l'image s'affiche SUR la dalle du modèle (sous son verre), à sa taille exacte ; le verre garde ses reflets
 function ecranDe(modele, image) {
-  const m = modele.tenue.children[0], b = new THREE.Box3().setFromObject(m), t = b.getSize(new THREE.Vector3());
-  const w = t.x * 0.9, h = t.y * 0.955, r = w * 0.17;
-  const forme = new THREE.Shape(); forme.moveTo(-w / 2 + r, -h / 2); forme.lineTo(w / 2 - r, -h / 2); forme.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
-  forme.lineTo(w / 2, h / 2 - r); forme.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); forme.lineTo(-w / 2 + r, h / 2); forme.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
-  forme.lineTo(-w / 2, -h / 2 + r); forme.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
-  const geo = new THREE.ShapeGeometry(forme); const pos = geo.attributes.position, uv = geo.attributes.uv;
+  const t = modele.tenue; t.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(t.matrixWorld).invert();
+  let dalle = null, verres = [];
+  t.traverse(o => { if (!o.isMesh) return; const n = o.material && o.material.name; if (n === "Display") dalle = o; if (n === "Glass" && new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y > 0.08) verres.push(o); });
+  const boite = o => new THREE.Box3().setFromObject(o).applyMatrix4(inv);
+  let b;
+  if (dalle) b = boite(dalle);
+  else { b = new THREE.Box3().setFromObject(t.children[0]).applyMatrix4(inv); const c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); b.min.set(c.x - z.x * .46, c.y - z.y * .485, b.max.z); b.max.set(c.x + z.x * .46, c.y + z.y * .485, b.max.z); }
+  const w = (b.max.x - b.min.x) * 0.955, h = (b.max.y - b.min.y) - (b.max.x - b.min.x) * 0.045, r = w * 0.15, cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2;
+  const f = new THREE.Shape(); f.moveTo(-w / 2 + r, -h / 2); f.lineTo(w / 2 - r, -h / 2); f.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  f.lineTo(w / 2, h / 2 - r); f.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); f.lineTo(-w / 2 + r, h / 2); f.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  f.lineTo(-w / 2, -h / 2 + r); f.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const geo = new THREE.ShapeGeometry(f, 24), pos = geo.attributes.position, uv = geo.attributes.uv;
   for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
-  const tex = new THREE.CanvasTexture(image); tex.colorSpace = THREE.SRGBColorSpace;
-  const mt = new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, toneMapped: false });
-  const plan = new THREE.Mesh(geo, mt); plan.position.set(0, 0, t.z / 2 + 0.0004);
-  modele.tenue.add(plan);
-  return v => { mt.color.setScalar(0.04 + v * 0.96); };
+  const tex = new THREE.CanvasTexture(image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mt = new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const plan = new THREE.Mesh(geo, mt); plan.position.set(cx, cy, b.max.z + 0.00003); plan.renderOrder = 1; t.add(plan);
+  if (dalle) dalle.material.color && dalle.material.color.set(0x000000);
+  // le verre devant l'écran : transparent et brillant, il prend les reflets de la pièce quand le téléphone tourne
+  verres.forEach(v => { const m = v.material; m.transparent = true; m.opacity = 0.2; m.roughness = 0.04; m.metalness = 0; m.color && m.color.set(0x0b0c10); m.envMapIntensity = 1.6; m.depthWrite = false; v.renderOrder = 2; });
+  return v => { mt.color.setScalar(0.03 + v * 0.97); tex.needsUpdate = tex.needsUpdate; };
 }
 
 function peindre(teintes, c) {

@@ -236,17 +236,35 @@ function suivre() {
 new ResizeObserver(() => { mesurer(); suivre(); }).observe(couv); mesurer();
 addEventListener("scroll", suivre, { passive: true }); suivre();
 function ecran() {
-  const c = document.createElement("canvas"); c.width = 600; c.height = 1300; const g = c.getContext("2d");
-  const f = g.createLinearGradient(0, 0, 600, 1300); f.addColorStop(0, "#2B1E3F"); f.addColorStop(.55, "#18203A"); f.addColorStop(1, "#0A0C12"); g.fillStyle = f; g.fillRect(0, 0, 600, 1300);
-  const h = g.createRadialGradient(420, 980, 20, 420, 980, 520); h.addColorStop(0, "rgba(212,242,90,.38)"); h.addColorStop(1, "rgba(212,242,90,0)"); g.fillStyle = h; g.fillRect(0, 0, 600, 1300);
-  g.fillStyle = "#000"; g.beginPath(); g.roundRect(215, 38, 170, 50, 25); g.fill();
-  g.fillStyle = "#fff"; g.textAlign = "center";
+  // écran de verrouillage : fond aux couleurs du téléphone, heure, notification Maison Marwil, boutons du bas
+  const W = 900, H = 1943, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  g.fillStyle = "#14070F"; g.fillRect(0, 0, W, H);
+  [[220, 520, 900, "rgba(255,122,47,.95)"], [760, 1180, 820, "rgba(214,40,118,.75)"], [180, 1650, 760, "rgba(96,46,190,.8)"], [820, 260, 560, "rgba(255,196,120,.55)"]]
+    .forEach(([x, y, r, col]) => { const d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, col); d.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = d; g.fillRect(0, 0, W, H); });
+  g.globalAlpha = .18; for (let i = 0; i < 2600; i++) { g.fillStyle = Math.random() < .5 ? "#fff" : "#000"; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); } g.globalAlpha = 1;
+  // pastille noire de la caméra avant et barre d'état
+  g.fillStyle = "#000"; g.beginPath(); g.roundRect(W / 2 - 125, 34, 250, 74, 37); g.fill();
+  g.fillStyle = "#fff"; g.font = "600 40px system-ui, -apple-system, sans-serif"; g.textAlign = "left"; g.fillText("Orange", 70, 86);
+  g.textAlign = "right"; for (let i = 0; i < 4; i++) g.fillRect(W - 250 + i * 16, 82 - (i + 1) * 9, 10, (i + 1) * 9);
+  g.strokeStyle = "#fff"; g.lineWidth = 3; g.beginPath(); g.roundRect(W - 160, 52, 74, 36, 10); g.stroke(); g.fillRect(W - 155, 57, 56, 26); g.fillRect(W - 83, 63, 5, 14);
+  // date et heure
+  g.textAlign = "center"; g.fillStyle = "rgba(255,255,255,.92)";
   const j = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-  g.font = "500 34px system-ui, sans-serif"; g.fillText(j.charAt(0).toUpperCase() + j.slice(1), 300, 230);
-  g.font = "600 170px system-ui, sans-serif"; g.fillText(new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), 300, 400);
-  g.font = "600 46px system-ui, sans-serif"; g.fillText("Maison Marwil", 300, 1090);
-  g.font = "400 30px system-ui, sans-serif"; g.globalAlpha = .75; g.fillText("Bienvenue chez vous", 300, 1140); g.globalAlpha = 1;
-  if (window.MARWIL_MONO) { const im = new Image(); im.onload = () => g.drawImage(im, 190, 820, 220, 156); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MARWIL_MONO.replace(/currentColor/g, "#ffffff")); }
+  g.font = "600 46px system-ui, -apple-system, sans-serif"; g.fillText(j.charAt(0).toUpperCase() + j.slice(1), W / 2, 300);
+  g.font = "700 250px system-ui, -apple-system, sans-serif"; g.fillText(new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), W / 2, 540);
+  // notification en verre dépoli
+  const nx = 50, ny = 1260, nw = W - 100, nh = 200;
+  g.fillStyle = "rgba(255,255,255,.22)"; g.beginPath(); g.roundRect(nx, ny, nw, nh, 44); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(nx + 32, ny + 44, 112, 112, 26); g.fill();
+  g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "700 40px system-ui, -apple-system, sans-serif"; g.fillText("Maison Marwil", nx + 176, ny + 84);
+  g.fillStyle = "rgba(255,255,255,.75)"; g.font = "400 30px system-ui, -apple-system, sans-serif"; g.textAlign = "right"; g.fillText("maintenant", nx + nw - 36, ny + 84);
+  g.textAlign = "left"; g.fillStyle = "#fff"; g.font = "400 37px system-ui, -apple-system, sans-serif"; g.fillText("Votre iPhone est arrivé à Douala.", nx + 176, ny + 134);
+  // boutons lampe et appareil photo, barre du bas
+  [[150, 1745], [W - 150, 1745]].forEach(([x, y]) => { g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.arc(x, y, 72, 0, 7); g.fill(); });
+  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(136, 1712, 28, 66, 8); g.fill();
+  g.beginPath(); g.roundRect(W - 192, 1722, 84, 56, 12); g.fill(); g.fillStyle = "rgba(0,0,0,.6)"; g.beginPath(); g.arc(W - 150, 1750, 16, 0, 7); g.fill();
+  g.fillStyle = "#fff"; g.beginPath(); g.roundRect(W / 2 - 150, H - 40, 300, 12, 6); g.fill();
+  if (window.MARWIL_MONO) { const im = new Image(); im.onload = () => g.drawImage(im, nx + 40, ny + 62, 96, 68); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MARWIL_MONO.replace(/currentColor/g, "#5A1E2B")); }
   return c;
 }
 const { telephone } = await import("./telephone3d.js");
