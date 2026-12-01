@@ -142,7 +142,7 @@ $("blocEtat").hidden = etatsDispo.length < 2 && etat === "neuf";
 $("blocCouleur").hidden = !plusieursCouleurs;
 $("blocSto").hidden = !mod.stockages.length;
 // reprise de l'ancien appareil : pour les téléphones, tablettes et ordinateurs
-if (["iphone", "samsung", "ipad", "macbook"].includes(mod.categorie)) { const r = $("reprise"); r.hidden = false; r.innerHTML = `Vous avez un ancien appareil ? Nous pouvons le reprendre en déduction du prix. <a target="_blank" rel="noopener" href="${M.wa("Bonjour Maison Marwil, je voudrais une estimation de reprise pour mon ancien appareil (modèle, stockage, état) avant de commander : " + mod.nom + ".")}">Demander une estimation</a>`; }
+if (["iphone", "samsung", "ipad", "macbook"].includes(mod.categorie)) { const r = $("reprise"); r.hidden = false; r.innerHTML = `Vous avez déjà acheté un appareil chez nous ? Nous le reprenons en déduction du prix, sur présentation de sa facture Maison Marwil. <a target="_blank" rel="noopener" href="${M.wa("Bonjour Maison Marwil, je voudrais une estimation de reprise pour un appareil acheté chez vous, avec sa facture (modèle, stockage, état), avant de commander : " + mod.nom + ".")}">Demander une estimation</a>`; }
 if ((M.disponibles || []).includes(mod.id)) $("dispo").hidden = false;
 
 // visuel : 3D pour les iPhone 16 à 18 Pro, photo pour les autres produits
