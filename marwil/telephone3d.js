@@ -90,7 +90,7 @@ export async function telephone(conteneur, o) {
   rendu.setPixelRatio(Math.min(2, devicePixelRatio));
   rendu.outputColorSpace = THREE.SRGBColorSpace;
   rendu.toneMapping = THREE.LinearToneMapping; rendu.toneMappingExposure = 1.75;
-  const cv = rendu.domElement; cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
+  const cv = rendu.domElement; cv.style.cssText = "position:absolute;top:0;left:0;inset:0;width:100%;height:100%;display:block";
   conteneur.appendChild(cv);
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(rendu).fromScene(new RoomEnvironment(), 0.04).texture;

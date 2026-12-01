@@ -33,15 +33,15 @@
 .cadre { position: relative; padding: 12px 12px 0; background: var(--papier) var(--grain); box-shadow: 0 1px 1px rgba(40,22,12,.06), 0 14px 28px -18px rgba(40,22,12,.28), 0 40px 70px -40px rgba(40,22,12,.32); }
 .cadre .scene { position: relative; aspect-ratio: 4 / 4.4; }
 @media (min-width: 960px) { .cadre { padding: 16px 16px 0; } .cadre .scene { aspect-ratio: auto; height: min(70vh, 700px); } }
-.cadre .studio { position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(40,22,12,.06), inset 0 3px 18px rgba(40,22,12,.14); }
-.cadre .studio::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 45% at 30% 18%, rgba(255,255,255,.45), transparent 70%); pointer-events: none; }
+.cadre .studio { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; box-shadow: inset 0 0 0 1px rgba(40,22,12,.06), inset 0 3px 18px rgba(40,22,12,.14); }
+.cadre .studio::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; background: radial-gradient(60% 45% at 30% 18%, rgba(255,255,255,.45), transparent 70%); pointer-events: none; }
 .cadre .ombre { bottom: 7%; width: 38%; transform-origin: 50% 50%; will-change: transform, opacity; }
-.objet { position: absolute; inset: -5% 6% 11%; display: block; z-index: 2; transform-origin: 50% 85%; will-change: transform; }
-.objet .flotte { position: absolute; inset: 0; animation: flotte 7s ease-in-out infinite alternate; }
-.objet img.v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .55s ease; }
-.objet .reflet, .portee span { position: absolute; inset: 0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; pointer-events: none; transition: opacity .5s ease; }
+.objet { position: absolute; top: -5%; right: 6%; bottom: 11%; left: 6%; inset: -5% 6% 11%; display: block; z-index: 2; transform-origin: 50% 85%; will-change: transform; }
+.objet .flotte { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; animation: flotte 7s ease-in-out infinite alternate; }
+.objet img.v { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .55s ease; }
+.objet .reflet, .portee span { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; pointer-events: none; transition: opacity .5s ease; }
 .objet .reflet { background: linear-gradient(104deg, transparent 38%, rgba(255,255,255,.5) 49%, rgba(255,255,255,.12) 53%, transparent 62%) 0 0 / 260% 100% no-repeat; mix-blend-mode: screen; animation: balaye 9s ease-in-out infinite alternate; opacity: .8; }
-.portee { position: absolute; z-index: 1; inset: -5% 6% 11%; filter: blur(14px); pointer-events: none; transition: opacity .5s ease;
+.portee { position: absolute; z-index: 1; top: -5%; right: 6%; bottom: 11%; left: 6%; inset: -5% 6% 11%; filter: blur(14px); pointer-events: none; transition: opacity .5s ease;
 } .portee span { background: rgba(38,20,12,.6); } .portee { opacity: 0; will-change: transform, opacity; }
 .cadre.change .reflet, .cadre.change .portee { opacity: 0 !important; }
 @keyframes flotte { to { transform: translateY(-1.6%); } }
@@ -86,7 +86,7 @@
 html.couv-prete body .accueil { height: 260vh; }
 html.couv-prete body .accueil .wrap { position: sticky; top: var(--hdr, 64px); }
 html:not(.couv-prete) .couv-ombre, html:not(.couv-prete) .couv-fin { display: none; }
-.couv-3d { position: absolute; inset: 0; z-index: 1; }
+.couv-3d { position: absolute; top: 0; right: 0; bottom: 0; left: 0; inset: 0; z-index: 1; }
 .couv-ombre { position: absolute; z-index: 0; height: 22px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(60,40,25,.45), transparent); filter: blur(4px); pointer-events: none; }
 .couv-fin { position: absolute; left: 0; right: 0; bottom: 138px; z-index: 2; text-align: center; padding-inline: 24px; font-family: var(--f-display); font-weight: 600; letter-spacing: -0.03em; font-size: clamp(22px, 5.8vw, 44px); line-height: 1.1; color: #1F1A17; opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .8s var(--lent); }
 .couv-fin b { color: var(--bordeaux, #5A1E2B); } .couv-fin { text-shadow: 0 0 18px rgba(255,250,244,.95), 0 0 4px rgba(255,250,244,.9); }

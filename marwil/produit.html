@@ -25,7 +25,7 @@
 @media (min-width: 960px) { .fiche .wrap { grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: start; padding-top: 24px; } }
 .fiche .studio { height: min(86vw, 380px); margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); }
 @media (min-width: 960px) { .fiche .studio { position: sticky; top: calc(var(--hdr, 84px) + 16px); height: calc(100vh - var(--hdr, 84px) - 48px); max-height: 820px; margin-inline: 0; } }
-.studio .photo { position: absolute; inset: 6% 4% 8%; width: 92%; height: 86%; object-fit: contain; }
+.studio .photo { position: absolute; top: 6%; right: 4%; bottom: 8%; left: 4%; inset: 6% 4% 8%; width: 92%; height: 86%; object-fit: contain; }
 .fil { font-size: 14px; color: var(--gris); display: flex; gap: 10px; align-items: center; min-height: 44px; margin-top: 18px; flex-wrap: wrap; }
 @media (min-width: 960px) { .fil { margin-top: 0; } }
 .fil a { text-decoration: none; } .fil a:hover { color: var(--encre); }
@@ -101,6 +101,7 @@
 <script src="commun.js"></script>
 <script src="reservation.js"></script>
 <script type="module">
+(async () => {
 // le prix roule comme un compteur : chaque nombre passe de l'ancienne valeur à la nouvelle
 function rouler(el, cible) {
   const nb = t => (t.match(/\d[\d\u202f\u00a0 ]*\d|\d/g) || []).map(x => +x.replace(/\D/g, ""));
@@ -232,6 +233,7 @@ const tous = M.modeles, memeCat = tous.filter(m => m.categorie === mod.categorie
 M.modeles = memeCat.filter(m => m !== mod).sort((a, b) => Math.abs(memeCat.indexOf(a) - ici) - Math.abs(memeCat.indexOf(b) - ici)).slice(0, 4).sort((a, b) => memeCat.indexOf(a) - memeCat.indexOf(b));
 M.cartes($("autres"), mod, 4); M.modeles = tous;
 vue.then(() => window.__pret = true);
+})();
 </script>
 </body>
 </html>
