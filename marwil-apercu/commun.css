@@ -517,3 +517,4 @@ footer.pied .link { color: var(--lime) !important; }
 .dispo { background: var(--lime) !important; color: #141A06 !important; }
 .resa { background: #fff !important; border-radius: 26px 26px 0 0; }
 .carte .prix { border-radius: 14px; line-height: 1.25; padding: 4px 10px; font-size: 13px !important; }
+.ruban { padding: 7px 0 !important; } .ruban .file { font-size: clamp(16px, 4.4vw, 28px) !important; gap: 22px !important; } .ruban .file span::after { margin-left: 22px !important; } .ruban.bis { margin-top: -10px !important; }

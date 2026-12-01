@@ -71,7 +71,7 @@ function ecranDe(modele, image) {
   if (dalle) dalle.material.color && dalle.material.color.set(0x000000);
   // le verre devant l'écran : transparent et brillant, il prend les reflets de la pièce quand le téléphone tourne
   verres.forEach(v => { const m = v.material; m.transparent = true; m.opacity = 0.2; m.roughness = 0.04; m.metalness = 0; m.color && m.color.set(0x0b0c10); m.envMapIntensity = 1.6; m.depthWrite = false; v.renderOrder = 2; });
-  return v => { mt.color.setScalar(0.03 + v * 0.97); tex.needsUpdate = tex.needsUpdate; };
+  return v => { mt.color.setScalar(0.03 + v * 0.97); if (image._maj) { image._maj = false; tex.needsUpdate = true; } };
 }
 
 function peindre(teintes, c) {

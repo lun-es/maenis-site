@@ -235,13 +235,13 @@ function suivre() {
 }
 new ResizeObserver(() => { mesurer(); suivre(); }).observe(couv); mesurer();
 addEventListener("scroll", suivre, { passive: true }); suivre();
-function ecran() {
-  // écran de verrouillage : fond aux couleurs du téléphone, heure, notification Maison Marwil, boutons du bas
-  const W = 900, H = 1943, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+function ecran(c) {
+  // écran de verrouillage (redessiné chaque minute : la date et l'heure suivent l'heure du téléphone qui regarde) : fond aux couleurs du téléphone, heure, notification Maison Marwil, boutons du bas
+  const W = 900, H = 1943; c = c || document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"); let alea = 7; const hasard = () => (alea = alea * 16807 % 2147483647) / 2147483647;
   g.fillStyle = "#14070F"; g.fillRect(0, 0, W, H);
   [[220, 520, 900, "rgba(255,122,47,.95)"], [760, 1180, 820, "rgba(214,40,118,.75)"], [180, 1650, 760, "rgba(96,46,190,.8)"], [820, 260, 560, "rgba(255,196,120,.55)"]]
     .forEach(([x, y, r, col]) => { const d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, col); d.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = d; g.fillRect(0, 0, W, H); });
-  g.globalAlpha = .18; for (let i = 0; i < 2600; i++) { g.fillStyle = Math.random() < .5 ? "#fff" : "#000"; g.fillRect(Math.random() * W, Math.random() * H, 1.5, 1.5); } g.globalAlpha = 1;
+  g.globalAlpha = .18; for (let i = 0; i < 2600; i++) { g.fillStyle = hasard() < .5 ? "#fff" : "#000"; g.fillRect(hasard() * W, hasard() * H, 1.5, 1.5); } g.globalAlpha = 1;
   // pastille noire de la caméra avant et barre d'état
   g.fillStyle = "#000"; g.beginPath(); g.roundRect(W / 2 - 125, 34, 250, 74, 37); g.fill();
   g.fillStyle = "#fff"; g.font = "600 40px system-ui, -apple-system, sans-serif"; g.textAlign = "left"; g.fillText("Orange", 70, 86);
@@ -264,11 +264,12 @@ function ecran() {
   g.fillStyle = "#fff"; g.beginPath(); g.roundRect(136, 1712, 28, 66, 8); g.fill();
   g.beginPath(); g.roundRect(W - 192, 1722, 84, 56, 12); g.fill(); g.fillStyle = "rgba(0,0,0,.6)"; g.beginPath(); g.arc(W - 150, 1750, 16, 0, 7); g.fill();
   g.fillStyle = "#fff"; g.beginPath(); g.roundRect(W / 2 - 150, H - 40, 300, 12, 6); g.fill();
-  if (window.MARWIL_MONO) { const im = new Image(); im.onload = () => g.drawImage(im, nx + 40, ny + 62, 96, 68); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MARWIL_MONO.replace(/currentColor/g, "#5A1E2B")); }
-  return c;
+  if (window.MARWIL_MONO) { const im = new Image(); im.onload = () => { g.drawImage(im, nx + 40, ny + 62, 96, 68); c._maj = true; }; im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(MARWIL_MONO.replace(/currentColor/g, "#5A1E2B")); }
+  c._maj = true; return c;
 }
 const { telephone } = await import("./telephone3d.js");
-await telephone(boite, { forme: "pro", couleur: "orange", recul: RECUL, ecran: ecran(),
+const toile = ecran(); setInterval(() => ecran(toile), 30000);
+await telephone(boite, { forme: "pro", couleur: "orange", recul: RECUL, ecran: toile,
   piloter: t => {
     if (!geo) return {};
     const a = versMonde(geo.ox + PH.cx * geo.k, geo.oy + PH.cy * geo.k, PH.L * geo.k);              // posé contre la pierre
