@@ -139,8 +139,12 @@ footer a{color:var(--bleu)}
 
     <section class="total">
       <h2>3. Payez par Orange Money</h2>
+      <label for="code" style="margin-top:0">Code promo (facultatif)</label>
+      <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Si on vous a donné un code" style="margin-bottom:6px">
+      <p class="aide" id="code-info" style="margin-bottom:10px"></p>
       <div><span>Livres (<span id="nb">0</span>)</span><span id="t-livres">0 FCFA</span></div>
-      <div id="l-remise" class="cache"><span>Réduction</span><span id="t-remise"></span></div>
+      <div id="l-remise" class="cache"><span>Réduction 3 livres</span><span id="t-remise"></span></div>
+      <div id="l-promo" class="cache"><span>Code promo (−10&nbsp;%)</span><span id="t-promo"></span></div>
       <div><span>Livraison</span><span id="t-liv">500 FCFA</span></div>
       <div class="grand"><span>Total</span><span id="t-total">0 FCFA</span></div>
       <div class="om">
@@ -162,7 +166,7 @@ footer a{color:var(--bleu)}
     <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
     <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
     <a class="btn wa" id="wa" href="#">Envoyer ma capture sur WhatsApp</a>
-    <p class="aide" style="margin-top:10px">Gardez votre numéro client&nbsp;: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro&nbsp;: joignez simplement la capture du paiement.</p>
+    <p class="aide" id="f-aide" style="margin-top:10px"></p>
   </section>
 
   <footer>Maënis Studio · <a href="https://wa.me/237690164222">WhatsApp +237 6 90 16 42 22</a></footer>
@@ -202,12 +206,18 @@ function livraison(){
   const f = trouve(); return f ? f[1] : (sel.value.trim() ? null : 500);
 }
 function remise(n){ return n >= 3 ? 100 * n : 0; }
-function calcul(){ const n = q.cosy + q.monde, l = n ? livraison() : 0, r = remise(n); return {n, l, r, t: n * PRIX - r + (l || 0)}; }
+const CODES = { "MARIE10": 0.10 };   // code de Marie pour ses proches : -10 % sur les livres (hors livraison), en plus de la remise 3 livres
+function codeValide(){ const c = $("code").value.trim().toUpperCase().replace(/\s/g,""); return CODES[c] ? c : ""; }
+function calcul(){ const n = q.cosy + q.monde, l = n ? livraison() : 0, r = remise(n), c = codeValide(), pr = c ? Math.round((n * PRIX - r) * CODES[c]) : 0;
+  return {n, l, r, c, pr, t: n * PRIX - r - pr + (l || 0)}; }
 function maj(){
   $("q-cosy").textContent = q.cosy; $("q-monde").textContent = q.monde;
   $("b-cosy").classList.toggle("choisi", q.cosy > 0); $("b-monde").classList.toggle("choisi", q.monde > 0);
   const {n, l, r, t} = calcul();
   $("nb").textContent = n; $("t-livres").textContent = fcfa(n * PRIX);
+  const {c, pr} = calcul(); $("l-promo").classList.toggle("cache", !pr); $("t-promo").textContent = "\u2212\u00a0" + fcfa(pr);
+  const cv = $("code").value.trim(); $("code-info").textContent = !cv ? "" : c ? "Code accepté\u00a0: \u221210\u00a0% sur les livres." : "Ce code n'est pas valable.";
+  $("code-info").style.color = c ? "var(--citron)" : (cv ? "var(--err)" : "");
   $("l-remise").classList.toggle("cache", !r); $("t-remise").textContent = "− " + fcfa(r);
   $("t-liv").textContent = l === null ? "à confirmer" : fcfa(l);
   $("t-total").textContent = fcfa(t) + (l === null ? " + livraison" : "");
@@ -244,10 +254,10 @@ $("enregistrer").onclick = async () => {
   ok = erreur("repere", $("repere").value.trim().length > 2) && ok;
   if (!ok) { [...document.querySelectorAll('.msg')].find(m => m.style.display === "block" && m.offsetParent !== null).scrollIntoView({behavior:"smooth", block:"center"}); return; }
   envoi = true; const bouton = $("enregistrer"); bouton.disabled = true; bouton.textContent = "Enregistrement en cours, patientez…";
-  const num = numero(), {n, l, r, t} = calcul();
+  const num = numero(), {n, l, r, c, pr, t} = calcul();
   const data = { action: "livres", suivi: num, nom: $("nom").value.trim(), whatsapp: tel, cosy: q.cosy, monde: q.monde,
     ville: ville === "Autre" ? $("autre").value.trim() : ville, quartier: ville === "Douala" ? (trouve() ? trouve()[0] : sel.value.trim()) : "",
-    repere: $("repere").value.trim(), livres: n * PRIX, reduction: r, livraison: l, total: t };
+    repere: $("repere").value.trim(), livres: n * PRIX, reduction: r, code: c, promo: pr, livraison: l, total: t };
   let client = "";
   for (let essai = 0; essai < 2 && !client; essai++) {
     try {
@@ -260,10 +270,11 @@ $("enregistrer").onclick = async () => {
   try { localStorage.setItem("maenis-noel-commande", JSON.stringify(Object.assign({client}, data))); } catch(e) {}
   const total = fcfa(t).replace(/ /g, " ") + (l === null ? " + livraison" : "");
   const texte = client ? "N° client : " + client + "\nCommande : " + num + "\nTotal : " + total
-    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + "Livraison : " + (data.quartier || data.ville) + ", " + data.repere;
+    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + (c ? " (code " + c + ")" : "") + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + "Livraison : " + (data.quartier || data.ville) + ", " + data.repere;
   $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(texte);
   $("f-client").textContent = client || "donné sur WhatsApp";
   $("f-titre").textContent = client ? "Commande enregistrée\u00a0!" : "Dernière étape\u00a0: envoyez-moi votre commande sur WhatsApp";
+  $("f-aide").textContent = client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
   $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
   $("f-cmd").textContent = num; $("f-total").textContent = total;
   $("formulaire").classList.add("cache"); $("fin").classList.remove("cache");
@@ -278,6 +289,7 @@ try {
     }).catch(() => {});
   }
 } catch(e) {}
+$("code").addEventListener("input", maj);
 maj();
 </script>
 </body>
