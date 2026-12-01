@@ -165,6 +165,12 @@ footer a{color:var(--bleu)}
     <p class="num" id="f-client" aria-live="polite"></p>
     <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
     <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
+    <div class="om" style="text-align:left;margin:0 0 16px">
+      <h3>Rappel du paiement Orange Money</h3>
+      <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
+      <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
+      <div class="l"><div><small>Montant</small><b id="f-montant"></b></div><button type="button" class="copier" id="f-copier" data-c="0">Copier</button></div>
+    </div>
     <a class="btn wa" id="wa" href="#">Envoyer ma capture sur WhatsApp</a>
     <p class="aide" id="f-aide" style="margin-top:10px"></p>
   </section>
@@ -277,6 +283,7 @@ $("enregistrer").onclick = async () => {
   $("f-aide").textContent = client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
   $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
   $("f-cmd").textContent = num; $("f-total").textContent = total;
+  $("f-montant").textContent = fcfa(t); $("f-copier").dataset.c = t;
   $("formulaire").classList.add("cache"); $("fin").classList.remove("cache");
   window.scrollTo({top: 0, behavior: "smooth"});
 };
