@@ -69,7 +69,7 @@
     <div class="bas"><a class="btn plein" href="${M.wa(bonjour)}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a><p style="text-align:center">Paris, ${M.villes}</p></div>
   </div>`;
   document.body.prepend(...tete.childNodes);
-  const of = document.querySelector(".essai.offre"); if (of) { const t = M.offre; of.setAttribute("aria-label", t); const d = document.createElement("span"); d.className = "defile"; d.setAttribute("aria-hidden", "true"); for (let i = 0; i < 4; i++) { const s = document.createElement("span"); s.textContent = t; d.append(s); } of.append(d); }
+  const of = document.querySelector(".essai.offre"); if (of) { const t = M.offre.replace(/ ([:;?!])/g, "\u00a0$1"); of.setAttribute("aria-label", t); const d = document.createElement("span"); d.className = "defile"; d.setAttribute("aria-hidden", "true"); for (let i = 0; i < 4; i++) { const s = document.createElement("span"); s.textContent = t; d.append(s); } of.append(d); }
 
   const pied = document.createElement("footer"); pied.className = "pied gut";
   pied.innerHTML = `<div class="wrap">
