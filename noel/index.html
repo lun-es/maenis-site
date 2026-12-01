@@ -49,7 +49,6 @@ input:focus,textarea:focus{outline:none;border-color:var(--bleu)}
 .msg{color:var(--err);font-size:16px;margin-top:6px;display:none;font-weight:600}
 .villes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .villes button{font:inherit;font-size:18px;font-weight:700;border:2px solid var(--ligne);background:#fff;color:var(--texte);border-radius:14px;padding:14px 8px;cursor:pointer}
-.villes button:last-child{grid-column:1/-1}
 .villes button.on{border-color:var(--bleu);background:var(--bleu);color:#fff}
 .aide{font-size:16px;color:var(--gris);margin-top:6px}
 .saisie{position:relative}
@@ -84,7 +83,7 @@ footer a{color:var(--bleu)}
     <span class="flocon" style="left:4px" aria-hidden="true">❄</span><span class="flocon" style="right:4px" aria-hidden="true">❄</span>
     <div class="marque">MAËNIS STUDIO</div>
     <h1>Livres de Noël</h1>
-    <p>4&nbsp;000&nbsp;FCFA le livre, set de couleurs inclus.<br>Livraison en 48&nbsp;h à Douala et Yaoundé.</p>
+    <p>4&nbsp;000&nbsp;FCFA le livre, set de couleurs inclus.<br>Livraison en 48&nbsp;h à Douala et Yaoundé.<br><b>En France&nbsp;: 19&nbsp;€ le livre, livraison incluse.</b></p>
     <div class="offre">Dès 3 livres&nbsp;: 100&nbsp;FCFA de moins par livre</div>
   </header>
 
@@ -113,12 +112,13 @@ footer a{color:var(--bleu)}
       <label for="tel">Votre numéro WhatsApp</label>
       <input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX">
       <p class="aide">Pour vous joindre et livrer votre commande.</p>
-      <p class="msg" role="alert" id="m-tel">Écrivez un numéro à 9 chiffres qui commence par 6.</p>
+      <p class="msg" role="alert" id="m-tel">Écrivez votre numéro WhatsApp (Cameroun&nbsp;: 6XX XX XX XX ; France&nbsp;: 06 ou 07…).</p>
       <label>Votre ville</label>
       <div class="villes" id="villes">
         <button type="button" class="on" data-v="Douala">Douala</button>
         <button type="button" data-v="Yaoundé">Yaoundé</button>
         <button type="button" data-v="Autre">Autre ville</button>
+        <button type="button" data-v="France">France</button>
       </div>
       <div id="bloc-quartier">
         <label for="quartier" style="margin-top:16px">Votre quartier</label>
@@ -132,22 +132,36 @@ footer a{color:var(--bleu)}
         <p class="aide">Envoi par agence&nbsp;: les frais vous seront confirmés sur WhatsApp.</p>
         <p class="msg" role="alert" id="m-autre">Écrivez votre ville.</p>
       </div>
+      <div id="bloc-france" class="cache">
+        <label for="adresse" style="margin-top:16px">Adresse complète en France</label>
+        <textarea id="adresse" rows="3" placeholder="N° et rue, code postal, ville"></textarea>
+        <p class="msg" role="alert" id="m-adresse">Écrivez l'adresse complète (rue, code postal, ville).</p>
+      </div>
+      <div id="bloc-repere">
       <label for="repere" style="margin-top:16px">Repère pour le livreur</label>
       <textarea id="repere" rows="2" placeholder="Ex. : après la pharmacie"></textarea>
       <p class="msg" role="alert" id="m-repere">Donnez un repère.</p>
+      </div>
     </section>
 
     <section class="total">
-      <h2>3. Payez par Orange Money</h2>
+      <h2 id="titre-paie">3. Payez par Orange Money</h2>
+      <div id="bloc-code">
       <label for="code" style="margin-top:0">Code promo (facultatif)</label>
       <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Si on vous a donné un code" style="margin-bottom:6px">
       <p class="aide" id="code-info" style="margin-bottom:10px"></p>
+      </div>
       <div><span>Livres (<span id="nb">0</span>)</span><span id="t-livres">0 FCFA</span></div>
       <div id="l-remise" class="cache"><span>Réduction 3 livres</span><span id="t-remise"></span></div>
       <div id="l-promo" class="cache"><span>Code promo (−10&nbsp;%)</span><span id="t-promo"></span></div>
       <div><span>Livraison</span><span id="t-liv">500 FCFA</span></div>
       <div class="grand"><span>Total</span><span id="t-total">0 FCFA</span></div>
-      <div class="om">
+      <div class="om cache" id="pp">
+        <h3>Paiement depuis la France</h3>
+        <div class="l"><div><small>Montant</small><b id="pp-total">0 €</b></div></div>
+        <p class="aide" style="margin-top:8px">Enregistrez votre commande&nbsp;: je vous indique sur WhatsApp comment payer.</p>
+      </div>
+      <div class="om" id="om">
         <h3>Envoyez le total à&nbsp;:</h3>
         <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
         <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
@@ -165,7 +179,12 @@ footer a{color:var(--bleu)}
     <p class="num" id="f-client" aria-live="polite"></p>
     <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
     <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
-    <div class="om" style="text-align:left;margin:0 0 16px">
+    <div class="om cache" id="f-pp" style="text-align:left;margin:0 0 16px">
+      <h3>Paiement depuis la France</h3>
+      <div class="l"><div><small>Montant</small><b id="f-pp-total"></b></div></div>
+      <p class="aide" style="margin-top:8px">Envoyez-moi votre commande sur WhatsApp&nbsp;: je vous réponds avec le moyen de paiement.</p>
+    </div>
+    <div class="om" id="f-om" style="text-align:left;margin:0 0 16px">
       <h3>Rappel du paiement Orange Money</h3>
       <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
       <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
@@ -187,6 +206,9 @@ const DOUALA = [
   ["Village",1500],["Akwa",1500],["New Bell",1500],["Cité Berge",1500],["Bali",1500],["Ange Raphaël",1500],["Bonadoumbé",1500],["Bonanjo",1500],["Bonapriso",1500],["Ngodi",1500],["Bonamikano",1500],["Yassa",1500],["Youpwe",1500],["Bonabéri",1500],["Sodiko",1500],["Mabanda",1500],["Bonendale",1500],["Ndobo",1500]
 ].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
 const PRIX = 4000, LIV_YAOUNDE = 1500, WA = "237690164222";
+const PRIX_FR = 19;   // France : 19 € le livre, livraison incluse, sans remise ni code ; paiement indiqué par Marie sur WhatsApp (pas de PayPal, Marie 01/12)
+const euros = n => String(n).replace(".", ",") + "\u00a0€";
+
 const BACKEND = "https://script.google.com/macros/s/AKfycbxt7iKnIFmk90N5JUa3fMgHipWMZYrdnSg4b5LclNijyj-GEB_qmdftjfT2FzAOyG4/exec";   // tableau des commandes, onglet « Livres Noël »
 const q = {cosy:0, monde:0};
 let ville = "Douala";
@@ -214,7 +236,8 @@ function livraison(){
 function remise(n){ return n >= 3 ? 100 * n : 0; }
 const CODES = { "MARIE10": 0.10 };   // code de Marie pour ses proches : -10 % sur les livres (hors livraison), en plus de la remise 3 livres
 function codeValide(){ const c = $("code").value.trim().toUpperCase().replace(/\s/g,""); return CODES[c] ? c : ""; }
-function calcul(){ const n = q.cosy + q.monde, l = n ? livraison() : 0, r = remise(n), c = codeValide(), pr = c ? Math.round((n * PRIX - r) * CODES[c]) : 0;
+function calcul(){ if (ville === "France") { const n = q.cosy + q.monde; return {n, l: 0, r: 0, c: "", pr: 0, t: n * PRIX_FR, fr: true}; }
+  const n = q.cosy + q.monde, l = n ? livraison() : 0, r = remise(n), c = codeValide(), pr = c ? Math.round((n * PRIX - r) * CODES[c]) : 0;
   return {n, l, r, c, pr, t: n * PRIX - r - pr + (l || 0)}; }
 function maj(){
   $("q-cosy").textContent = q.cosy; $("q-monde").textContent = q.monde;
@@ -228,6 +251,11 @@ function maj(){
   $("t-liv").textContent = l === null ? "à confirmer" : fcfa(l);
   $("t-total").textContent = fcfa(t) + (l === null ? " + livraison" : "");
   $("p-total").textContent = fcfa(t); $("copier-montant").dataset.c = t; $("p-hors").classList.toggle("cache", l !== null);
+  const fr = ville === "France";
+  ["bloc-code","om","bloc-repere"].forEach(id => $(id).classList.toggle("cache", fr)); ["bloc-france","pp"].forEach(id => $(id).classList.toggle("cache", !fr));
+  $("titre-paie").textContent = fr ? "3. Paiement" : "3. Payez par Orange Money";
+  if (fr) { $("t-livres").textContent = euros(n * PRIX_FR); $("t-liv").textContent = "incluse"; $("t-total").textContent = euros(t); $("l-remise").classList.add("cache"); $("l-promo").classList.add("cache");
+    $("pp-total").textContent = euros(t); }
   $("bloc-quartier").classList.toggle("cache", ville !== "Douala");
   $("bloc-autre").classList.toggle("cache", ville !== "Autre");
   const f = trouve();
@@ -242,7 +270,7 @@ document.querySelectorAll(".copier").forEach(b => b.onclick = async () => {
   const a = b.textContent; b.textContent = "Copié !"; setTimeout(() => b.textContent = a, 1400);
 });
 function erreur(id, ok){ $("m-"+id).style.display = ok ? "none" : "block"; const c = $(id); if (c) c.classList.toggle("erreur", !ok); return ok; }
-["nom","tel","autre","repere"].forEach(id => $(id).addEventListener("input", () => erreur(id, true)));
+["nom","tel","autre","repere","adresse"].forEach(id => $(id).addEventListener("input", () => erreur(id, true)));
 function numero(){
   const d = new Date(), c = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = "";
   for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)];
@@ -251,19 +279,21 @@ function numero(){
 let envoi = false;
 $("enregistrer").onclick = async () => {
   if (envoi) return;
-  const tel = $("tel").value.replace(/\D/g,"").replace(/^(00)?237/,"").replace(/^0(?=6\d{8}$)/,"");
+  const brut = $("tel").value.replace(/\D/g,""), fr = ville === "France";
+  const tel = fr ? brut.replace(/^0033/,"33").replace(/^0(?=[67]\d{8}$)/,"33") : brut.replace(/^(00)?237/,"").replace(/^0(?=6\d{8}$)/,"");
   let ok = erreur("livres", q.cosy + q.monde > 0);
   ok = erreur("nom", $("nom").value.trim().length > 1) && ok;
-  ok = erreur("tel", /^6\d{8}$/.test(tel)) && ok;
+  ok = erreur("tel", fr ? /^33[67]\d{8}$/.test(tel) : /^6\d{8}$/.test(tel)) && ok;
   if (ville === "Douala") ok = erreur("quartier", sel.value.trim().length > 1) && ok;
   if (ville === "Autre") ok = erreur("autre", $("autre").value.trim().length > 1) && ok;
-  ok = erreur("repere", $("repere").value.trim().length > 2) && ok;
+  if (fr) ok = erreur("adresse", $("adresse").value.trim().length > 8) && ok;
+  else ok = erreur("repere", $("repere").value.trim().length > 2) && ok;
   if (!ok) { [...document.querySelectorAll('.msg')].find(m => m.style.display === "block" && m.offsetParent !== null).scrollIntoView({behavior:"smooth", block:"center"}); return; }
   envoi = true; const bouton = $("enregistrer"); bouton.disabled = true; bouton.textContent = "Enregistrement en cours, patientez…";
   const num = numero(), {n, l, r, c, pr, t} = calcul();
   const data = { action: "livres", suivi: num, nom: $("nom").value.trim(), whatsapp: tel, cosy: q.cosy, monde: q.monde,
     ville: ville === "Autre" ? $("autre").value.trim() : ville, quartier: ville === "Douala" ? (trouve() ? trouve()[0] : sel.value.trim()) : "",
-    repere: $("repere").value.trim(), livres: n * PRIX, reduction: r, code: c, promo: pr, livraison: l, total: t };
+    repere: fr ? $("adresse").value.trim() : $("repere").value.trim(), livres: n * (fr ? PRIX_FR : PRIX), reduction: r, code: c, promo: pr, livraison: l, total: t, devise: fr ? "EUR" : "FCFA" };
   let client = "";
   for (let essai = 0; essai < 2 && !client; essai++) {
     try {
@@ -274,16 +304,18 @@ $("enregistrer").onclick = async () => {
     } catch(e) {}
   }
   try { localStorage.setItem("maenis-noel-commande", JSON.stringify(Object.assign({client}, data))); } catch(e) {}
-  const total = fcfa(t).replace(/ /g, " ") + (l === null ? " + livraison" : "");
+  const total = fr ? euros(t).replace(/\u00a0/g, " ") + " (livraison incluse)" : fcfa(t).replace(/ /g, " ") + (l === null ? " + livraison" : "");
   const texte = client ? "N° client : " + client + "\nCommande : " + num + "\nTotal : " + total
-    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + (c ? " (code " + c + ")" : "") + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + "Livraison : " + (data.quartier || data.ville) + ", " + data.repere;
+    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + (c ? " (code " + c + ")" : "") + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + (fr ? "Adresse en France : " : "Livraison : " + (data.quartier || data.ville) + ", ") + data.repere;
   $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(texte);
   $("f-client").textContent = client || "donné sur WhatsApp";
   $("f-titre").textContent = client ? "Commande enregistrée\u00a0!" : "Dernière étape\u00a0: envoyez-moi votre commande sur WhatsApp";
-  $("f-aide").textContent = client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
+  $("f-aide").textContent = fr ? "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: envoyez-la, je vous réponds avec le moyen de paiement." : client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
   $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
   $("f-cmd").textContent = num; $("f-total").textContent = total;
   $("f-montant").textContent = fcfa(t); $("f-copier").dataset.c = t;
+  $("f-om").classList.toggle("cache", fr); $("f-pp").classList.toggle("cache", !fr);
+  if (fr) $("f-pp-total").textContent = euros(t);
   $("formulaire").classList.add("cache"); $("fin").classList.remove("cache");
   window.scrollTo({top: 0, behavior: "smooth"});
 };
