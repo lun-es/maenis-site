@@ -15,9 +15,9 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#EFE8DF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="commun.css">
 <style>
 .fiche { padding-bottom: 96px; }
@@ -102,6 +102,20 @@
 <script src="reservation.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
+// le prix roule comme un compteur : chaque nombre passe de l'ancienne valeur à la nouvelle
+function rouler(el, cible) {
+  const nb = t => (t.match(/\d[\d\u202f\u00a0 ]*\d|\d/g) || []).map(x => +x.replace(/\D/g, ""));
+  const avant = nb(el.textContent), apres = nb(cible);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !avant.length || avant.length !== apres.length) { el.textContent = cible; return; }
+  const t0 = performance.now(), d = 650, fmt = n => M.fcfa(n).replace(/\s*FCFA$/, "");
+  cancelAnimationFrame(el._r);
+  const pas = now => {
+    const k = Math.min(1, (now - t0) / d), e = 1 - Math.pow(1 - k, 3); let i = 0;
+    el.textContent = k >= 1 ? cible : cible.replace(/\d[\d\u202f\u00a0 ]*\d|\d/g, () => { const v = avant[i] + (apres[i] - avant[i]) * e; i++; return fmt(Math.round(v / 1000) * 1000); });
+    if (k < 1) el._r = requestAnimationFrame(pas);
+  };
+  el._r = requestAnimationFrame(pas);
+}
 const M = MARWIL, $ = id => document.getElementById(id), q = new URLSearchParams(location.search);
 const mod = M.modele(q.get("m")) || M.modeles[0];
 const cat = M.categorie(mod.categorie) || M.categories[0];
@@ -134,11 +148,11 @@ if ((M.disponibles || []).includes(mod.id)) $("dispo").hidden = false;
 // visuel : 3D pour les iPhone 16 à 18 Pro, photo pour les autres produits
 let vue;
 if (mod.forme === "photo") {
-  const im = new Image(); im.className = "photo"; $("vue").append(im);
+  const im = new Image(); im.className = "photo"; const rf = document.createElement("span"); rf.className = "reflet change"; rf.setAttribute("aria-hidden", "true"); $("vue").append(im, rf);
   // fondu entre deux couleurs : l'image s'efface, la nouvelle apparaît une fois chargée
   let premiere = true;
-  im.addEventListener("load", () => im.classList.remove("change"));
-  vue = new Promise(ok => { const t = { montrer: (f, c) => { const src = `images/${mod.id}-${c}.webp`; if (im.getAttribute("src") === src) return; if (premiere) { premiere = false; im.src = src; } else { im.classList.add("change"); setTimeout(() => { im.src = src; }, 180); } im.alt = `${mod.nom}, ${M.couleurs[c].nom}`; } }; im.addEventListener("load", () => ok(t), { once: true }); t.montrer(null, coul); });
+  im.addEventListener("load", () => { im.classList.remove("change"); $("vue").style.setProperty("--m", `url("${im.getAttribute("src")}")`); rf.classList.remove("change"); });
+  vue = new Promise(ok => { const t = { montrer: (f, c) => { const src = `images/${mod.id}-${c}.webp`; if (im.getAttribute("src") === src) return; if (premiere) { premiere = false; im.src = src; } else { im.classList.add("change"); rf.classList.add("change"); setTimeout(() => { im.src = src; }, 180); } im.alt = `${mod.nom}, ${M.couleurs[c].nom}`; } }; im.addEventListener("load", () => ok(t), { once: true }); t.montrer(null, coul); });
 } else {
   const { telephone } = await import("./telephone3d.js");
   vue = telephone($("vue"), { forme: mod.forme, couleur: coul, interactif: true, recul: 0.5 });
@@ -171,7 +185,8 @@ function peindre() {
   $("lTotal").textContent = estime ? "Prix estimé" : "Prix total";
   $("estime").hidden = !estime;
   if (estime) $("estime").textContent = `Selon les offres du moment pour cet état (relevé du ${M.releve}). Le prix exact vous est confirmé sur WhatsApp avant l’acompte.`;
-  $("total").textContent = p == null ? "Sur demande" : estime ? M.fcfaFourchette(p) : M.fcfa(p);
+  const tTxt = p == null ? "Sur demande" : estime ? M.fcfaFourchette(p) : M.fcfa(p);
+  if ($("total").textContent !== tTxt) rouler($("total"), tTxt);
   $("total").classList.toggle("fourchette", !!estime);
   $("lignes").innerHTML = p == null
     ? `<p><span>Prix de cette version</span><b>donné sous une heure sur WhatsApp</b></p>`

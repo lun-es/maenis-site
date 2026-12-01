@@ -7,7 +7,7 @@
   const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const mix = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(v * t + rgb(b)[i] * (1 - t)).toString(16).padStart(2, "0")).join("");
   M.mix = mix;
-  const PAPIER = "#FAF7F2";
+  const PAPIER = "#FFFFFF";
   // teintes du studio pour une couleur d'iPhone : pâle (centre) et un peu plus soutenue (bords)
   M.studio = id => { const d = M.couleurs[id].dos; return { pale: mix(d, PAPIER, .22), pale2: mix(d, PAPIER, .36) }; };
 
@@ -69,7 +69,7 @@
     <div class="bas"><a class="btn plein" href="${M.wa(bonjour)}" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a><p style="text-align:center">Paris, ${M.villes}</p></div>
   </div>`;
   document.body.prepend(...tete.childNodes);
-  const of = document.querySelector(".essai.offre"); if (of) of.textContent = M.offre;
+  const of = document.querySelector(".essai.offre"); if (of) { const t = M.offre.replace(/ ([:;?!])/g, "\u00a0$1"); of.setAttribute("aria-label", t); const d = document.createElement("span"); d.className = "defile"; d.setAttribute("aria-hidden", "true"); for (let i = 0; i < 4; i++) { const s = document.createElement("span"); s.textContent = t; d.append(s); } of.append(d); }
 
   const pied = document.createElement("footer"); pied.className = "pied gut";
   pied.innerHTML = `<div class="wrap">
@@ -116,7 +116,7 @@
   M.tuiles = function (el) {
     el.innerHTML = M.categories.filter(c => c.dispo).map(c => {
       const m = M.modeles.find(x => x.categorie === c.id), k = m && m.couleurs[0], s = k ? M.studio(k) : null;
-      return `<a class="tuile reveal" href="collection.html?cat=${c.id}">
+      return `<a class="tuile reveal" data-cat="${c.id}" href="collection.html?cat=${c.id}">
         <span class="vis" style="${s ? `--kp:${s.pale};--kp2:${s.pale2}` : ""}">${m ? `<img src="images/${m.id}-${k}.webp" alt="" loading="lazy">` : ""}</span>
         <span class="nom">${c.nom}</span><span class="etat">${c.accroche}</span></a>`;
     }).join("");

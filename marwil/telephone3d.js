@@ -46,7 +46,32 @@ function preparer(gltf, forme) {
       if (mt.name === "Plastic_antena") { mt.roughness = 0.5; teintes.push([mt, "antenne"]); }
     }
   });
-  return { tenue, teintes };
+  return { tenue, teintes, taille: s, boite: box };
+}
+
+// écran : l'image s'affiche SUR la dalle du modèle (sous son verre), à sa taille exacte ; le verre garde ses reflets
+function ecranDe(modele, image) {
+  const t = modele.tenue; t.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(t.matrixWorld).invert();
+  let dalle = null, verres = [];
+  t.traverse(o => { if (!o.isMesh) return; const n = o.material && o.material.name; if (n === "Display") dalle = o; if (n === "Glass" && new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).y > 0.08) verres.push(o); });
+  const boite = o => new THREE.Box3().setFromObject(o).applyMatrix4(inv);
+  let b;
+  if (dalle) b = boite(dalle);
+  else { b = new THREE.Box3().setFromObject(t.children[0]).applyMatrix4(inv); const c = b.getCenter(new THREE.Vector3()), z = b.getSize(new THREE.Vector3()); b.min.set(c.x - z.x * .46, c.y - z.y * .485, b.max.z); b.max.set(c.x + z.x * .46, c.y + z.y * .485, b.max.z); }
+  const w = (b.max.x - b.min.x) * 0.955, h = (b.max.y - b.min.y) - (b.max.x - b.min.x) * 0.045, r = w * 0.15, cx = (b.min.x + b.max.x) / 2, cy = (b.min.y + b.max.y) / 2;
+  const f = new THREE.Shape(); f.moveTo(-w / 2 + r, -h / 2); f.lineTo(w / 2 - r, -h / 2); f.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+  f.lineTo(w / 2, h / 2 - r); f.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); f.lineTo(-w / 2 + r, h / 2); f.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r);
+  f.lineTo(-w / 2, -h / 2 + r); f.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+  const geo = new THREE.ShapeGeometry(f, 24), pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / h + 0.5);
+  const tex = new THREE.CanvasTexture(image); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mt = new THREE.MeshBasicMaterial({ map: tex, color: 0x000000, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const plan = new THREE.Mesh(geo, mt); plan.position.set(cx, cy, b.max.z + 0.00003); plan.renderOrder = 1; t.add(plan);
+  if (dalle) dalle.material.color && dalle.material.color.set(0x000000);
+  // le verre devant l'écran : transparent et brillant, il prend les reflets de la pièce quand le téléphone tourne
+  verres.forEach(v => { const m = v.material; m.transparent = true; m.opacity = 0.2; m.roughness = 0.04; m.metalness = 0; m.color && m.color.set(0x0b0c10); m.envMapIntensity = 1.6; m.depthWrite = false; v.renderOrder = 2; });
+  return v => { mt.color.setScalar(0.03 + v * 0.97); if (image._maj) { image._maj = false; tex.needsUpdate = true; } };
 }
 
 function peindre(teintes, c) {
@@ -73,13 +98,14 @@ export async function telephone(conteneur, o) {
   [[0xffffff, 1.8, [0.5, 0.6, 0.8]], [0xffffff, 3.0, [-0.8, 0.2, -0.5]], [0xffffff, 2.0, [0.9, -0.1, -0.4]]].forEach(([c, i, p]) => { const l = new THREE.DirectionalLight(c, i); l.position.set(...p); scene.add(l); });
   const pivot = new THREE.Group(); scene.add(pivot);
 
-  let modele = null, forme = null, vise = null;
+  let modele = null, forme = null, vise = null, allumer = null;
   async function montrer(f, couleur) {
     vise = couleur;
     if (f !== forme) {
       forme = f; const g = await charger(f); if (forme !== f) return;
       if (modele) pivot.remove(modele.tenue);
       modele = preparer(g, f); pivot.add(modele.tenue);
+      if (o.ecran) allumer = ecranDe(modele, o.ecran);
     }
     peindre(modele.teintes, MARWIL.couleurs[vise]); dessiner = true;
   }
@@ -103,6 +129,7 @@ export async function telephone(conteneur, o) {
     requestAnimationFrame(boucle);
     if (!visible || !modele) return;
     const t = (now - t0) / 1000;
+    if (o.piloter) { const e = o.piloter(t); pivot.rotation.set(e.rx || 0, e.ry || 0, e.rz || 0); pivot.position.set(0, e.y || 0, e.z || 0); if (allumer) allumer(e.ecran || 0); rendu.render(scene, cam); return; }
     if (!tire) { vit *= 0.94; main += vit; if (o.interactif) main *= 0.985; }
     const bal = calme ? 0 : Math.sin(t * 0.5) * 0.35;
     pivot.rotation.set(-0.08 + (calme ? 0 : Math.sin(t * 0.7) * 0.02), base + bal + (o.interactif ? main : 0), 0.05);

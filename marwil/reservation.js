@@ -27,7 +27,25 @@
   .resa .num b { font-family: var(--f-display); font-weight: 400; font-size: 22px; letter-spacing: .02em; }
   .resa .num span { font-size: 12px; color: var(--gris); }
   .resa ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--gris); font-size: 15px; }
-  .resa ol b { color: var(--encre); font-weight: 500; }`;
+  .resa ol b { color: var(--encre); font-weight: 500; }
+  .resa { background: var(--fond) var(--grain); box-shadow: 0 40px 80px -30px rgba(23,19,15,.5); }
+  .resa label, .resa .note, .resa .num span { font-size: 14px; }
+  .resa[open] { animation: resa-entre .55s cubic-bezier(.22,.61,.36,1) both; }
+  .resa[open]::backdrop { animation: resa-fond .45s ease both; }
+  @media (max-width: 600px) { .resa[open] { animation-name: resa-monte; } }
+  @keyframes resa-entre { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+  @keyframes resa-monte { from { transform: translateY(100%); } }
+  @keyframes resa-fond { from { opacity: 0; } }
+  .resa .in > * { animation: resa-ligne .6s cubic-bezier(.22,.61,.36,1) both; }
+  .resa .in > *:nth-child(2) { animation-delay: .06s; } .resa .in > *:nth-child(3) { animation-delay: .12s; } .resa .in > *:nth-child(4) { animation-delay: .18s; } .resa .in > *:nth-child(n+5) { animation-delay: .24s; }
+  @keyframes resa-ligne { from { opacity: 0; transform: translateY(8px); } }
+  .resa input { transition: border-color .3s ease, box-shadow .3s ease; }
+  .resa input:focus-visible { box-shadow: 0 6px 16px -12px rgba(23,19,15,.6); }
+  .resa .sceau { width: 56px; height: 56px; color: var(--teinte); }
+  .resa .sceau circle, .resa .sceau path { stroke-dasharray: 160; stroke-dashoffset: 160; animation: trace 1s .2s cubic-bezier(.22,.61,.36,1) forwards; }
+  .resa .sceau path { animation-delay: .75s; animation-duration: .5s; }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .resa[open], .resa[open]::backdrop, .resa .in > * { animation: none; } .resa .sceau circle, .resa .sceau path { animation: none; stroke-dashoffset: 0; } }`;
   const st = document.createElement("style"); st.textContent = css; document.head.append(st);
 
   const dlg = document.createElement("dialog"); dlg.className = "resa"; dlg.setAttribute("aria-labelledby", "resaT");
@@ -87,7 +105,7 @@
   function merci(r, v, demande) {
     const msg = `Bonjour Maison Marwil, je viens de commander sur le site : commande ${r.commande}, client ${r.client}. ${demande}. ${v.nom.trim()}, ${v.ville}.`;
     dlg.innerHTML = `<div class="in">
-      <div class="haut"><div><p class="eyebrow">Commande enregistrée</p><h2 id="resaT">Merci, ${v.nom.trim().split(" ")[0]}.</h2></div>${fermer}</div>
+      <div class="haut"><div><svg class="sceau" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M18 28.5l7 7 13-15"/></svg><p class="eyebrow" style="margin-top:14px">Commande enregistrée</p><h2 id="resaT">Merci, ${v.nom.trim().split(" ")[0]}.</h2></div>${fermer}</div>
       <div class="num"><div><span>Votre numéro de commande</span><b>${r.commande}</b></div><div><span>Votre numéro client</span><b>${r.client}</b></div></div>
       <ol>
         <li><b>Envoyez-nous le message de confirmation sur WhatsApp.</b></li>

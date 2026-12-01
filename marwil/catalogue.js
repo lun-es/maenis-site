@@ -20,7 +20,7 @@ window.MARWIL = {
   essai: false,           // true = bandeau « version d'essai, prix provisoires » visible
   acompte: 0.5,           // part payée à la commande
   villes: "Douala et Yaoundé",
-  delai: "10 à 15 jours",
+  delai: "7 à 12 jours",
   // livraison express (UPS ou Chronopost, 2 à 4 jours de vol) : supplément par catégorie en FCFA ; 0 = option cachée
   express: { delai: "7 jours", supplement: {} },   // CACHÉ en attendant la décision de Marie (25/11). Montants prévus : iphone, samsung, airpods, accessoires 45000 ; ipad 55000 ; macbook 75000
   neufEstime: ["macbook-pro-16-m4-pro|512", "ipad-pro-13-m5|256", "ipad-air-13-m4|128", "iphone-18-pro|1024", "macbook-air-13-m5|1024", "macbook-air-13-m5|2048", "macbook-air-15-m5|1024", "macbook-air-15-m5|2048", "macbook-pro-14-m6|2048", "macbook-pro-16-m5-pro|2048", "macbook-pro-14-m5|1024", "macbook-pro-14-m5|2048", "macbook-pro-16-m4-pro|1024", "macbook-pro-16-m4-pro|2048", "ipad-pro-13-m5|512", "ipad-pro-13-m5|1024", "ipad-pro-13-m5|2048", "ipad-pro-11-m5|512", "ipad-pro-11-m5|1024", "ipad-pro-11-m5|2048", "ipad-air-13-m4|256", "ipad-air-13-m4|512", "ipad-air-13-m4|1024", "ipad-air-11-m4|256", "ipad-air-11-m4|512", "ipad-air-11-m4|1024", "ipad-mini-a20-pro|256", "ipad-mini-a20-pro|512", "ipad-a16|256", "ipad-a16|512", "galaxy-s26-ultra|1024"],   // versions neuves dont le prix d’achat est estimé (rempli par grille-prix/vers-site.js)
