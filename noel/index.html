@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Commander les livres de Noël · Maënis Studio</title>
-<meta name="description" content="Coloriage cosy Noël et Noël autour du monde : 4 000 FCFA le livre, set de couleurs inclus. Livraison en 48 h à Douala et Yaoundé.">
+<meta name="description" content="Coloriage cosy Noël et Noël autour du monde : promo de lancement, 3 500 FCFA le livre avec sa boîte de 6 crayons. Livraison en 48 h à Douala et Yaoundé.">
 <meta property="og:title" content="Livres de Noël Maënis Studio">
-<meta property="og:description" content="4 000 FCFA le livre, set de couleurs inclus. Livraison en 48 h à Douala et Yaoundé.">
+<meta property="og:description" content="Promo de lancement : 3 500 FCFA le livre avec sa boîte de 6 crayons. Livraison en 48 h à Douala et Yaoundé.">
 <meta property="og:image" content="https://maenisstudio.com/images/noel/couv-monde.jpg">
 <meta name="theme-color" content="#b3202c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -88,8 +88,8 @@ footer a{color:var(--bleu)}
     <span class="flocon" style="left:4px" aria-hidden="true">❄</span><span class="flocon" style="right:4px" aria-hidden="true">❄</span>
     <div class="marque">MAËNIS STUDIO</div>
     <h1>Livres de Noël</h1>
-    <p>4&nbsp;000&nbsp;FCFA le livre, set de couleurs inclus.<br>Livraison en 48&nbsp;h à Douala et Yaoundé.<br><b>En France&nbsp;: 19&nbsp;€ le livre, livraison incluse.</b></p>
-    <div class="offre">Dès 3 livres&nbsp;: 100&nbsp;FCFA de moins par livre</div>
+    <p><s style="opacity:.6">4&nbsp;000</s> <b>3&nbsp;500&nbsp;FCFA</b> le livre, avec sa boîte de 6&nbsp;crayons.<br>Livraison en 48&nbsp;h à Douala et Yaoundé.<br><b>En France&nbsp;: 19&nbsp;€ le livre, livraison incluse.</b></p>
+    <div class="offre">Promo de lancement</div>
   </header>
 
   <div id="formulaire">
@@ -215,7 +215,7 @@ const DOUALA = [
   ["Ndokoti",1000],["Nyalla",1000],["Logbaba",1000],["Cité SIC",1000],["Lendi",1000],["Bépanda",1000],["Akwa Nord",1000],["Bassa",1000],["Bonateki",1000],["Madagascar",1000],["Deido",1000],["Nylon",1000],["Mboppi",1000],["Dakar",1000],["Nkololoun",1000],["Bonaloka",1000],["Brazzaville",1000],["Ndogpassi",1000],["Japoma",1000],["Bilongue",1000],
   ["Village",1500],["Akwa",1500],["New Bell",1500],["Cité Berge",1500],["Bali",1500],["Ange Raphaël",1500],["Bonadoumbé",1500],["Bonanjo",1500],["Bonapriso",1500],["Ngodi",1500],["Bonamikano",1500],["Yassa",1500],["Youpwe",1500],["Bonabéri",1500],["Sodiko",1500],["Mabanda",1500],["Bonendale",1500],["Ndobo",1500]
 ].sort((a,b)=>a[0].localeCompare(b[0],"fr"));
-const PRIX = 4000, LIV_YAOUNDE = 1500, WA = "237690164222";
+const PRIX = 3500, LIV_YAOUNDE = 1500, WA = "237690164222";
 const PRIX_FR = 19;   // France : 19 € le livre, livraison incluse, sans remise ni code ; paiement PayPal (QR code de Marie, 01/12 : lien p2pqrc, montant saisi par le client)
 const euros = n => String(n).replace(".", ",") + "\u00a0€";
 
@@ -243,7 +243,7 @@ function livraison(){
   if (ville === "Autre") return null;
   const f = trouve(); return f ? f[1] : (sel.value.trim() ? null : 500);
 }
-function remise(n){ return n >= 3 ? 100 * n : 0; }
+function remise(n){ return 0; }   // remise des 3 livres retirée (Marie, 02/12) : promo de lancement à 3 500 FCFA
 const CODES = { "MARIE10": 0.10 };   // code de Marie pour ses proches : -10 % sur les livres (hors livraison), en plus de la remise 3 livres
 function codeValide(){ const c = $("code").value.trim().toUpperCase().replace(/\s/g,""); return CODES[c] ? c : ""; }
 function calcul(){ if (ville === "France") { const n = q.cosy + q.monde; return {n, l: 0, r: 0, c: "", pr: 0, t: n * PRIX_FR, fr: true}; }
