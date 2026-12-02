@@ -162,3 +162,5 @@
   const lancerTypo = () => { typo(document.body); new MutationObserver(l => l.forEach(m => m.type === "characterData" ? typo(m.target) : m.addedNodes.forEach(typo))).observe(document.body, { childList: true, subtree: true, characterData: true }); };
   if (document.body) lancerTypo(); else document.addEventListener("DOMContentLoaded", lancerTypo);
 })();
+// connexion instable : le site garde une copie sur le téléphone après la première visite (voir sw.js)
+try { if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) window.addEventListener("load", () => navigator.serviceWorker && navigator.serviceWorker.register("sw.js").catch(() => {})); } catch (e) {}

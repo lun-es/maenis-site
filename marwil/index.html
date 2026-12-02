@@ -16,8 +16,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#EFE8DF">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="vendor/polices/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="vendor/polices.css" rel="stylesheet">
 <link rel="stylesheet" href="commun.css">
 <style>
 /* 1. l'accueil : une phrase, un iPhone, deux chemins */
@@ -213,7 +213,6 @@ if ((MARWIL.avis || []).length) {
 })();
 document.querySelectorAll(".delai").forEach(e => e.textContent = MARWIL.delai);
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 // couverture : l'iPhone posé contre la pierre se lève, se retourne vers vous et s'allume, au rythme du défilement
 const sec = document.querySelector(".accueil"), couv = document.getElementById("couv"), img = document.getElementById("couvImg"), boite = document.getElementById("couv3d"), ombre = document.getElementById("couvOmbre"), fin = document.getElementById("couvFin"), titre = sec.querySelector(".texte");
