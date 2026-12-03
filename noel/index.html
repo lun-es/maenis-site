@@ -146,7 +146,7 @@ footer a{color:var(--bleu)}
       <div id="bloc-autre" class="cache">
         <label for="autre" style="margin-top:16px">Quelle ville&nbsp;?</label>
         <input id="autre">
-        <p class="aide">Envoi par agence&nbsp;: les frais vous seront confirmés sur WhatsApp.</p>
+        <p class="aide">Envoi par agence&nbsp;: 1&nbsp;500&nbsp;FCFA.</p>
         <p class="msg" role="alert" id="m-autre">Écrivez votre ville.</p>
       </div>
       <div id="bloc-france" class="cache">
@@ -273,7 +273,7 @@ function estimer(){
 }
 function livraison(){
   if (ville === "Yaoundé") return LIV_YAOUNDE;
-  if (ville === "Autre") return null;
+  if (ville === "Autre") return 1500;   // expédition vers une autre ville : 1 500 FCFA (Marie, 03/12)
   const f = trouve() || contient(); if (f) return f[1]; if (!sel.value.trim()) return 500; const e = estim[sans(sel.value.trim())]; return typeof e === "number" ? e : 1500;
 }
 function remise(n){ return 0; }   // remise des 3 livres retirée (Marie, 02/12) : promo de lancement à 3 500 FCFA
