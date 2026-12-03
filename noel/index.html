@@ -57,7 +57,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--bleu)}
 .props button:first-child{border-top:0}
 .props button span{color:var(--bleu);font-weight:700;font-size:16px}
 .cache{display:none!important}
-.total>div:not(.om):not(#bloc-code){display:flex;justify-content:space-between;padding:5px 0}
+.total>div:not(.om):not(#bloc-code):not(#bloc-mode){display:flex;justify-content:space-between;padding:5px 0}
 .total .grand{font-size:24px;font-weight:800;color:var(--bleu);border-top:2px solid var(--ligne);margin-top:8px;padding-top:12px}
 .om{background:#fff;border:2px solid var(--or);border-radius:16px;padding:16px;margin-top:16px}
 .om h3{font-size:21px;margin-bottom:8px}
@@ -150,7 +150,7 @@ footer a{color:var(--bleu)}
     </section>
 
     <section class="total">
-      <h2 id="titre-paie">3. Payez par Orange Money</h2>
+      <h2 id="titre-paie">3. Votre total</h2>
       <div id="bloc-code">
       <label for="code" style="margin-top:0">Code promo (facultatif)</label>
       <input id="code" autocomplete="off" autocapitalize="characters" placeholder="Saisir un code promo" style="margin-bottom:6px">
@@ -161,25 +161,18 @@ footer a{color:var(--bleu)}
       <div id="l-promo" class="cache"><span>Code promo (−10&nbsp;%)</span><span id="t-promo"></span></div>
       <div><span>Livraison</span><span id="t-liv">500 FCFA</span></div>
       <div class="grand"><span>Total</span><span id="t-total">0 FCFA</span></div>
-      <div class="om cache" id="pp">
-        <h3>Payez par PayPal</h3>
-        <div class="l"><div><small>Montant à saisir dans PayPal</small><b id="pp-total">0 €</b></div><button type="button" class="copier" id="pp-copier" data-c="0">Copier</button></div>
-        <p style="margin-top:10px;background:var(--citron-clair);border:1px solid var(--citron);border-radius:12px;padding:10px 12px;font-size:17px"><b>Important&nbsp;:</b> dans PayPal, choisissez <b>«&nbsp;Envoyer à un proche&nbsp;»</b> (entre amis et famille).</p>
-        <a class="btn bleu" href="https://www.paypal.com/qrcodes/p2pqrc/7UQK69Y467Z9Y" target="_blank" rel="noopener" style="margin-top:8px">Payer par PayPal</a>
-        <p class="aide" style="margin-top:10px;text-align:center">Ou scannez ce code avec l'appli PayPal&nbsp;:</p>
-        <img src="../images/noel/paypal-qr.png" alt="QR code PayPal de Maënis Studio" style="display:block;width:170px;height:170px;margin:6px auto 0;border-radius:12px" loading="lazy">
-        <p class="aide" style="margin-top:8px">Gardez la capture d'écran du paiement&nbsp;: vous me l'enverrez sur WhatsApp à l'étape suivante.</p>
+      <div id="bloc-mode">
+        <label style="margin-top:16px">Comment voulez-vous payer&nbsp;?</label>
+        <div class="villes" id="modes">
+          <button type="button" class="on" data-m="om">Orange Money</button>
+          <button type="button" data-m="livraison">À la livraison</button>
+        </div>
+        <p class="aide" id="mode-info">Le numéro Orange Money s'affiche juste après la confirmation.</p>
       </div>
-      <div class="om" id="om">
-        <h3>Envoyez le total à&nbsp;:</h3>
-        <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
-        <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
-        <div class="l"><div><small>Montant</small><b id="p-total">0 FCFA</b><small id="p-hors" class="cache" style="color:var(--bleu);font-weight:700">Sans la livraison&nbsp;: frais confirmés sur WhatsApp avant le paiement.</small></div><button type="button" class="copier" id="copier-montant" data-c="0">Copier</button></div>
-        <p class="aide" style="margin-top:8px">Gardez la capture d'écran du paiement&nbsp;: vous me l'enverrez sur WhatsApp à l'étape suivante.</p>
-      </div>
+      <p class="aide cache" id="mode-fr">Paiement par PayPal&nbsp;: le lien s'affiche juste après la confirmation.</p>
     </section>
 
-    <button class="btn bleu" id="enregistrer" type="button">Enregistrer ma commande</button>
+    <button class="btn bleu" id="enregistrer" type="button">Confirmer ma commande</button>
   </div>
 
   <section id="fin" class="fin cache">
@@ -189,16 +182,23 @@ footer a{color:var(--bleu)}
     <p>Votre commande&nbsp;: <b id="f-cmd" style="white-space:nowrap"></b></p>
     <p style="margin-bottom:16px">Total&nbsp;: <b id="f-total"></b></p>
     <div class="om cache" id="f-pp" style="text-align:left;margin:0 0 16px">
-      <h3>Rappel du paiement PayPal</h3>
-      <div class="l"><div><small>Montant à saisir dans PayPal</small><b id="f-pp-total"></b></div></div>
-      <p style="margin-top:8px;font-size:17px"><b>Choisissez «&nbsp;Envoyer à un proche&nbsp;»</b> dans PayPal.</p>
+      <h3>Payez maintenant par PayPal</h3>
+      <div class="l"><div><small>Montant à saisir dans PayPal</small><b id="f-pp-total"></b></div><button type="button" class="copier" id="f-pp-copier" data-c="0">Copier</button></div>
+      <p style="margin-top:10px;background:var(--citron-clair);border:1px solid var(--citron);border-radius:12px;padding:10px 12px;font-size:17px"><b>Important&nbsp;:</b> dans PayPal, choisissez <b>«&nbsp;Envoyer à un proche&nbsp;»</b> (entre amis et famille).</p>
       <a class="btn bleu" href="https://www.paypal.com/qrcodes/p2pqrc/7UQK69Y467Z9Y" target="_blank" rel="noopener" style="margin-top:8px">Payer par PayPal</a>
+      <p class="aide" style="margin-top:10px;text-align:center">Ou scannez ce code avec l'appli PayPal&nbsp;:</p>
+      <img src="../images/noel/paypal-qr.png" alt="QR code PayPal de Maënis Studio" style="display:block;width:170px;height:170px;margin:6px auto 0;border-radius:12px" loading="lazy">
     </div>
     <div class="om" id="f-om" style="text-align:left;margin:0 0 16px">
-      <h3>Rappel du paiement Orange Money</h3>
-      <div class="l"><div><small>Numéro Orange Money</small><b>6 91 56 05 32</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
+      <h3>Payez maintenant par Orange Money</h3>
+      <div class="l"><div><small>Numéro Orange Money</small><b style="letter-spacing:.5px">691560532</b></div><button type="button" class="copier" data-c="691560532">Copier</button></div>
       <div class="l"><div><small>Nom affiché</small><b>Ngouadjeu Tsakeu Marie Ines</b></div></div>
       <div class="l"><div><small>Montant</small><b id="f-montant"></b></div><button type="button" class="copier" id="f-copier" data-c="0">Copier</button></div>
+    </div>
+    <div class="om cache" id="f-liv" style="text-align:left;margin:0 0 16px">
+      <h3>Paiement à la livraison</h3>
+      <div class="l"><div><small>À payer en espèces au livreur</small><b id="f-liv-total"></b></div></div>
+      <p class="aide" style="margin-top:6px">Préparez si possible le montant exact. Confirmez votre commande sur WhatsApp&nbsp;: on vous appelle pour fixer l'heure de livraison.</p>
     </div>
     <a class="btn wa" id="wa" href="#">Envoyer ma capture sur WhatsApp</a>
     <p class="aide" id="f-aide" style="margin-top:10px"></p>
@@ -221,27 +221,48 @@ const euros = n => String(n).replace(".", ",") + "\u00a0€";
 
 const BACKEND = "https://script.google.com/macros/s/AKfycbxt7iKnIFmk90N5JUa3fMgHipWMZYrdnSg4b5LclNijyj-GEB_qmdftjfT2FzAOyG4/exec";   // tableau des commandes, onglet « Livres Noël »
 const q = {cosy:0, monde:0};
-let ville = "Douala";
+let ville = "Douala", mode = "om";
 const $ = id => document.getElementById(id);
 const fcfa = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
 const sans = t => t.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
 const sel = $("quartier"), props = $("props");
 function trouve(){ const v = sans(sel.value); return v ? DOUALA.find(([n]) => sans(n) === v) : null; }
+function contient(){ const v = sans(sel.value); if (!v) return null; let m = null; DOUALA.forEach(q => { const n = sans(q[0]); if (n.length >= 4 && v.includes(n) && (!m || n.length > sans(m[0]).length)) m = q; }); return m; }   // « Kotto Bloc » = prix de Kotto
 function proposer(){
   const v = sans(sel.value);
   const l = v ? DOUALA.filter(([n]) => sans(n).includes(v)).slice(0,8) : [];
   props.innerHTML = l.map(([n,p]) => `<button type="button" data-n="${n}">${n}<span>${fcfa(p)}</span></button>`).join("");
   props.classList.toggle("cache", !l.length || (l.length === 1 && sans(l[0][0]) === v));
 }
-sel.addEventListener("input", () => { erreur("quartier", true); proposer(); maj(); });
+sel.addEventListener("input", () => { erreur("quartier", true); proposer(); maj(); estimer(); });
 sel.addEventListener("focus", proposer);
 sel.addEventListener("blur", () => setTimeout(() => props.classList.add("cache"), 350));
 props.addEventListener("pointerdown", e => e.preventDefault());
 props.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel.value = b.dataset.n; props.classList.add("cache"); maj(); });
+const LOGPOM = [4.0769067, 9.7711838], estim = {};   // quartier tapé hors liste : cherché sur la carte (OpenStreetMap), distance depuis Logpom : jusqu'à 8,5 km 1 000, au-delà ou introuvable 1 500
+function distKm(a, b){ const R = 6371, r = Math.PI / 180, dl = (b[0]-a[0])*r, dg = (b[1]-a[1])*r;
+  const h = Math.sin(dl/2)**2 + Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dg/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+let minuterieGeo = null;
+function estimer(){
+  const v = sel.value.trim(), k = sans(v);
+  if (ville !== "Douala" || !k || trouve() || contient() || k in estim) return;
+  clearTimeout(minuterieGeo);
+  minuterieGeo = setTimeout(async () => {
+    if (sans(sel.value.trim()) !== k) return;
+    estim[k] = "calcul"; maj();
+    try {
+      const u = "https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=cm&q=" + encodeURIComponent(v + ", Douala, Cameroun");
+      const r = await (await fetch(u, { headers: { "Accept-Language": "fr" } })).json();
+      if (r && r[0] && /Douala/i.test(r[0].display_name)) { const d = distKm(LOGPOM, [+r[0].lat, +r[0].lon]); estim[k] = d <= 8.5 ? 1000 : 1500; }
+      else estim[k] = 1500;
+    } catch(e) { estim[k] = 1500; }
+    maj();
+  }, 800);
+}
 function livraison(){
   if (ville === "Yaoundé") return LIV_YAOUNDE;
   if (ville === "Autre") return null;
-  const f = trouve(); return f ? f[1] : (sel.value.trim() ? null : 500);
+  const f = trouve() || contient(); if (f) return f[1]; if (!sel.value.trim()) return 500; const e = estim[sans(sel.value.trim())]; return typeof e === "number" ? e : 1500;
 }
 function remise(n){ return 0; }   // remise des 3 livres retirée (Marie, 02/12) : promo de lancement à 3 500 FCFA
 const CODES = { "MARIE10": 0.10 };   // code de Marie pour ses proches : -10 % sur les livres (hors livraison), en plus de la remise 3 livres
@@ -260,24 +281,28 @@ function maj(){
   $("l-remise").classList.toggle("cache", !r); $("t-remise").textContent = "− " + fcfa(r);
   $("t-liv").textContent = l === null ? "à confirmer" : fcfa(l);
   $("t-total").textContent = fcfa(t) + (l === null ? " + livraison" : "");
-  $("p-total").textContent = fcfa(t); $("copier-montant").dataset.c = t; $("p-hors").classList.toggle("cache", l !== null);
   const fr = ville === "France";
   $("indicatif").textContent = fr ? "+33" : "+237"; $("tel").placeholder = fr ? "6 12 34 56 78" : "6XX XX XX XX";
-  ["bloc-code","om","bloc-repere"].forEach(id => $(id).classList.toggle("cache", fr)); ["bloc-france","pp"].forEach(id => $(id).classList.toggle("cache", !fr));
-  $("titre-paie").textContent = fr ? "3. Payez par PayPal" : "3. Payez par Orange Money";
-  if (fr) { $("t-livres").textContent = euros(n * PRIX_FR); $("t-liv").textContent = "incluse"; $("t-total").textContent = euros(t); $("l-remise").classList.add("cache"); $("l-promo").classList.add("cache");
-    $("pp-total").textContent = euros(t); $("pp-copier").dataset.c = String(t); }
+  ["bloc-code","bloc-mode","bloc-repere"].forEach(id => $(id).classList.toggle("cache", fr)); ["bloc-france","mode-fr"].forEach(id => $(id).classList.toggle("cache", !fr));
+  const btnLiv = document.querySelector('#modes button[data-m="livraison"]'); btnLiv.classList.toggle("cache", ville === "Autre");
+  if (ville === "Autre" && mode === "livraison") { mode = "om"; document.querySelectorAll("#modes button").forEach(x => x.classList.toggle("on", x.dataset.m === "om")); }
+  $("mode-info").textContent = mode === "om" ? "Le numéro Orange Money s'affiche juste après la confirmation." : "Vous payez en espèces au livreur, à la réception des livres.";
+  if (fr) { $("t-livres").textContent = euros(n * PRIX_FR); $("t-liv").textContent = "incluse"; $("t-total").textContent = euros(t); $("l-remise").classList.add("cache"); $("l-promo").classList.add("cache"); }
   $("bloc-quartier").classList.toggle("cache", ville !== "Douala");
   $("bloc-autre").classList.toggle("cache", ville !== "Autre");
   const f = trouve();
-  $("q-info").textContent = !sel.value.trim() ? "" : f ? "Livraison à " + f[0] + " : " + fcfa(f[1]) : "Quartier hors liste : les frais (500 à 1 500 FCFA) vous seront confirmés sur WhatsApp.";
+  $("q-info").textContent = !sel.value.trim() ? "" : f ? "Livraison à " + f[0] + " : " + fcfa(f[1]) : (estim[sans(sel.value.trim())] === "calcul" ? "Calcul des frais de livraison…" : "Livraison à " + sel.value.trim() + "\u00a0: " + fcfa(livraison()));
 }
 document.querySelectorAll(".qte button").forEach(b => b.onclick = () => { q[b.dataset.l] = Math.max(0, Math.min(50, q[b.dataset.l] + +b.dataset.d)); erreur("livres", true); maj(); });
+document.querySelectorAll("#modes button").forEach(b => b.onclick = () => {
+  mode = b.dataset.m; document.querySelectorAll("#modes button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); maj();
+});
 document.querySelectorAll("#villes button").forEach(b => b.onclick = () => {
   ville = b.dataset.v; document.querySelectorAll("#villes button").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); erreur("quartier", true); erreur("autre", true); maj();
 });
 document.querySelectorAll(".copier").forEach(b => b.onclick = async () => {
-  try { await navigator.clipboard.writeText(b.dataset.c); } catch(e) { const t = document.createElement("textarea"); t.value = b.dataset.c; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+  const brut = String(b.dataset.c).replace(/\D/g, "");
+  try { await navigator.clipboard.writeText(brut); } catch(e) { const t = document.createElement("textarea"); t.value = brut; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
   const a = b.textContent; b.textContent = "Copié !"; setTimeout(() => b.textContent = a, 1400);
 });
 function erreur(id, ok){ $("m-"+id).style.display = ok ? "none" : "block"; const c = $(id); if (c) c.classList.toggle("erreur", !ok); return ok; }
@@ -300,11 +325,11 @@ $("enregistrer").onclick = async () => {
   if (fr) ok = erreur("adresse", $("adresse").value.trim().length > 8) && ok;
   else ok = erreur("repere", $("repere").value.trim().length > 2) && ok;
   if (!ok) { [...document.querySelectorAll('.msg')].find(m => m.style.display === "block" && m.offsetParent !== null).scrollIntoView({behavior:"smooth", block:"center"}); return; }
-  envoi = true; const bouton = $("enregistrer"); bouton.disabled = true; bouton.textContent = "Enregistrement en cours, patientez…";
+  envoi = true; const bouton = $("enregistrer"); bouton.disabled = true; bouton.textContent = "Confirmation en cours, patientez…";
   const num = numero(), {n, l, r, c, pr, t} = calcul();
   const data = { action: "livres", suivi: num, nom: $("nom").value.trim(), whatsapp: tel, cosy: q.cosy, monde: q.monde,
     ville: ville === "Autre" ? $("autre").value.trim() : ville, quartier: ville === "Douala" ? (trouve() ? trouve()[0] : sel.value.trim()) : "",
-    repere: fr ? $("adresse").value.trim() : $("repere").value.trim(), livres: n * (fr ? PRIX_FR : PRIX), reduction: r, code: c, promo: pr, livraison: l, total: t, devise: fr ? "EUR" : "FCFA" };
+    repere: fr ? $("adresse").value.trim() : $("repere").value.trim(), livres: n * (fr ? PRIX_FR : PRIX), reduction: r, code: c, promo: pr, livraison: l, total: t, devise: fr ? "EUR" : "FCFA", paiement: fr ? "PayPal" : (mode === "om" ? "Orange Money" : "À la livraison") };
   let client = "";
   for (let essai = 0; essai < 2 && !client; essai++) {
     try {
@@ -316,17 +341,20 @@ $("enregistrer").onclick = async () => {
   }
   try { localStorage.setItem("maenis-noel-commande", JSON.stringify(Object.assign({client}, data))); } catch(e) {}
   const total = fr ? euros(t).replace(/\u00a0/g, " ") + " (livraison incluse)" : fcfa(t).replace(/ /g, " ") + (l === null ? " + livraison" : "");
-  const texte = client ? "N° client : " + client + "\nCommande : " + num + "\nTotal : " + total
-    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + (c ? " (code " + c + ")" : "") + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + (fr ? "Adresse en France : " : "Livraison : " + (data.quartier || data.ville) + ", ") + data.repere;
+  const texte = client ? "N° client : " + client + "\nCommande : " + num + "\nTotal : " + total + "\nPaiement : " + data.paiement
+    : "Commande : " + num + "\nNom : " + data.nom + "\nWhatsApp : " + tel + "\nTotal : " + total + (c ? " (code " + c + ")" : "") + "\nPaiement : " + data.paiement + "\n" + (q.cosy ? q.cosy + " Coloriage cosy Noël\n" : "") + (q.monde ? q.monde + " Noël autour du monde\n" : "") + (fr ? "Adresse en France : " : "Livraison : " + (data.quartier || data.ville) + ", ") + data.repere;
   $("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(texte);
   $("f-client").textContent = client || "donné sur WhatsApp";
   $("f-titre").textContent = client ? "Commande enregistrée\u00a0!" : "Dernière étape\u00a0: envoyez-moi votre commande sur WhatsApp";
   $("f-aide").textContent = fr ? "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement PayPal." : client ? "Gardez votre numéro client\u00a0: il sert à vos points fidélité. WhatsApp s'ouvre avec ce numéro\u00a0: joignez simplement la capture du paiement." : "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: joignez simplement la capture du paiement. Votre numéro client vous sera donné en réponse.";
   $("wa").textContent = client ? "Envoyer ma capture sur WhatsApp" : "Envoyer ma commande et ma capture";
   $("f-cmd").textContent = num; $("f-total").textContent = total;
-  $("f-montant").textContent = fcfa(t); $("f-copier").dataset.c = t;
-  $("f-om").classList.toggle("cache", fr); $("f-pp").classList.toggle("cache", !fr);
-  if (fr) $("f-pp-total").textContent = euros(t);
+  $("f-montant").textContent = t + " FCFA"; $("f-copier").dataset.c = t;
+  const liv = !fr && mode === "livraison";
+  $("f-om").classList.toggle("cache", fr || liv); $("f-pp").classList.toggle("cache", !fr); $("f-liv").classList.toggle("cache", !liv);
+  if (fr) { $("f-pp-total").textContent = euros(t); $("f-pp-copier").dataset.c = String(t); }
+  if (liv) $("f-liv-total").textContent = fcfa(t);
+  if (liv) { $("wa").textContent = "Confirmer ma commande sur WhatsApp"; $("f-aide").textContent = "WhatsApp s'ouvre avec votre commande déjà écrite\u00a0: envoyez-la pour la confirmer."; }
   $("formulaire").classList.add("cache"); $("fin").classList.remove("cache");
   window.scrollTo({top: 0, behavior: "smooth"});
 };
