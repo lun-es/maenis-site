@@ -79,6 +79,13 @@ footer a{color:var(--bleu)}
 .indic span{display:flex;align-items:center;padding:0 12px;background:var(--bleu-clair);font-weight:700;border-right:2px solid var(--ligne)}
 .indic input{border:0;border-radius:0}
 .indic input.erreur{box-shadow:inset 0 0 0 2px var(--err)}
+.voir{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;font:inherit;font-size:17px;font-weight:700;color:var(--bleu);background:var(--bleu-clair);border:2px solid var(--ligne);border-radius:12px;padding:11px;cursor:pointer}
+.voir .fleche{display:inline-block;width:30px;height:30px;line-height:28px;border-radius:50%;background:var(--bleu);color:#fff;font-size:18px;transition:transform .25s}
+.voir[aria-expanded="true"] .fleche{transform:rotate(180deg)}
+.galerie{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.galerie a{display:block}
+.galerie img{width:100%;border-radius:10px;border:1px solid var(--ligne);background:#fff;display:block}
+.galerie p{grid-column:1/-1;font-size:15px;color:var(--gris);margin:4px 0 0}
 </style>
 </head>
 <body>
@@ -99,11 +106,15 @@ footer a{color:var(--bleu)}
         <div class="images"><a href="../images/noel/couv-cosy.jpg" target="_blank" rel="noopener"><img loading="lazy" style="object-position:50% 72%" src="../images/noel/couv-cosy.jpg" alt="Couverture du livre Coloriage cosy Noël"></a><a href="../images/noel/cosy-1.jpg" target="_blank" rel="noopener"><img class="page" src="../images/noel/cosy-1.jpg" alt="Une page du livre Coloriage cosy Noël"></a></div>
         <div class="bas"><div><h3>Coloriage cosy Noël</h3><div class="age">4 à 7 ans</div></div>
           <div class="qte"><button type="button" data-l="cosy" data-d="-1" aria-label="Moins">−</button><output id="q-cosy">0</output><button type="button" data-l="cosy" data-d="1" aria-label="Plus">+</button></div></div>
+        <button type="button" class="voir" data-g="g-cosy" aria-expanded="false"><span class="txt">Voir plus de pages</span><span class="fleche" aria-hidden="true">▼</span></button>
+        <div class="galerie cache" id="g-cosy"><p>30 grands dessins à gros traits, faciles à colorier. Touchez une page pour l'agrandir.</p><a href="../images/noel/cosy-p1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-p1.jpg" alt="Page à colorier"></a><a href="../images/noel/cosy-p2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-p2.jpg" alt="Page à colorier"></a><a href="../images/noel/cosy-c1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-c1.jpg" alt="Page coloriée au feutre"></a><a href="../images/noel/cosy-p3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-p3.jpg" alt="Page à colorier"></a><a href="../images/noel/cosy-c2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-c2.jpg" alt="Page coloriée au crayon"></a><a href="../images/noel/cosy-p4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/cosy-p4.jpg" alt="Page à colorier"></a></div>
       </div>
       <div class="livre" id="b-monde">
         <div class="images"><a href="../images/noel/couv-monde.jpg" target="_blank" rel="noopener"><img loading="lazy" style="object-position:50% 50%" src="../images/noel/couv-monde.jpg" alt="Couverture du livre Noël autour du monde"></a><a href="../images/noel/monde-page.jpg" target="_blank" rel="noopener"><img class="page" src="../images/noel/monde-page-mini.jpg" alt="Une page du livre Noël autour du monde"></a></div>
         <div class="bas"><div><h3>Noël autour du monde</h3><div class="age">8 à 13 ans</div></div>
           <div class="qte"><button type="button" data-l="monde" data-d="-1" aria-label="Moins">−</button><output id="q-monde">0</output><button type="button" data-l="monde" data-d="1" aria-label="Plus">+</button></div></div>
+        <button type="button" class="voir" data-g="g-monde" aria-expanded="false"><span class="txt">Voir plus de pages</span><span class="fleche" aria-hidden="true">▼</span></button>
+        <div class="galerie cache" id="g-monde"><p>Chaque jour&nbsp;: un pays, une tradition vraie à lire, un dessin à colorier et un jeu. Touchez une page pour l'agrandir.</p><a href="../images/noel/monde-p1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p1.jpg" alt="Une journée : l'histoire vraie et le dessin"></a><a href="../images/noel/monde-p2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p2.jpg" alt="La carte du voyage"></a><a href="../images/noel/monde-p3.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p3.jpg" alt="Un labyrinthe"></a><a href="../images/noel/monde-p4.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p4.jpg" alt="Des mots mêlés"></a><a href="../images/noel/monde-p5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p5.jpg" alt="Dessin du Mexique"></a><a href="../images/noel/monde-p6.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../images/noel/monde-p6.jpg" alt="Dessin du Kenya"></a></div>
       </div>
       <p class="aide">Touchez une image pour l'agrandir.</p>
       <p class="msg" role="alert" id="m-livres">Choisissez au moins un livre.</p>
@@ -368,6 +379,10 @@ try {
   }
 } catch(e) {}
 $("code").addEventListener("input", maj);
+document.querySelectorAll(".voir").forEach(b => b.onclick = () => {
+  const g = $(b.dataset.g), ouvert = g.classList.toggle("cache") === false;
+  b.setAttribute("aria-expanded", ouvert); b.querySelector(".txt").textContent = ouvert ? "Masquer les pages" : "Voir plus de pages";
+});
 maj();
 </script>
 </body>
